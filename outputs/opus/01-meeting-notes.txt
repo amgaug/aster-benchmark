@@ -1,0 +1,47 @@
+# Product Sync Summary — June 10, 2026
+
+## KEY POINTS
+
+**Export Pipeline (Daniel/Tom)**
+- Core work finished last week; queue backs up beyond ~50 concurrent exports due to transcoding rate limits.
+- Fix: shard the queue by user ID instead of a single global queue, so no user can starve others.
+- Infrastructure already exists; requires a config change plus migration work — estimated 1–2 days.
+
+**Design Refresh / Onboarding (Priya)**
+- New onboarding mocks completed and shared Monday.
+- Four-step setup collapsed into two: (1) account creation + permissions, (2) first recording.
+- Internal test with 5 users: all completed without help, improving on current flow's ~40% drop-off at the permissions screen.
+- Key insight: permissions now appear in context (after user clicks record) rather than before users understand why they're needed.
+- Implementation estimated at ~1 week of frontend work.
+
+**Growth (Marcus)**
+- Reddit campaign drove ~1,200 new signups, outperforming April's LinkedIn push.
+- "No cloud, no credits" / privacy-led posts convert ~2x better than feature-led posts.
+- Permissions screen is the #1 source of support tickets.
+- Proposed comparison post: local AI vs. cloud AI for video summarization, arguing ~90% quality at zero cost; targeting AI subreddits.
+- Proposed benchmark: Apple Intelligence vs. Claude vs. GPT-4, with Opus as judge.
+
+**Enterprise Pilot — Meridian (Tom)**
+- Security questionnaire received: 47 questions. Easy ones answered (data residency, encryption at rest, SOC 2).
+- ~12 questions need legal review, mainly indemnification and liability for AI-generated content.
+- Meridian wants a pilot running by July 1st — tight but doable if legal moves quickly.
+- Meridian asked about Windows support; currently on roadmap but not in current release. May resurface.
+
+## ACTION ITEMS
+
+- **Tom:** Complete export queue sharding by end of day Friday; send schema PR to Daniel for sign-off.
+- **Daniel:** Review Tom's schema PR today; assign Jamie to onboarding frontend work.
+- **Marcus:** Deliver final copy for the two new onboarding screens by tomorrow EOD; run AI benchmark (Apple Intelligence vs. Claude vs. GPT-4, Opus as judge) and set up Reddit comparison post.
+- **Priya:** Hand off new onboarding flow to engineering Thursday.
+- **Tom:** Send the ~12 legal-review questions to Rachel this afternoon.
+- **Sarah:** Loop in Rachel (legal) today on Meridian questionnaire; flag July 1st pilot deadline as urgent. Post three icon options in Slack today for async vote.
+- **Team:** Vote on icon options in Slack by end of Thursday.
+
+## DECISIONS MADE
+
+- Export queue will be sharded by user ID (rather than global queue) to fix concurrency starvation.
+- Onboarding flow will be reduced from four steps to two, with permissions shown in context after the record action.
+- Engineering handoff for onboarding set for Thursday; Jamie assigned to the work.
+- Growth will pursue the privacy/"no cloud, no credits" angle, including a benchmark-backed comparison post.
+- Marcus already has API access for the benchmark.
+- Icon decision to be settled by async Slack vote (three options, majority wins by end of Thursday) — no further debate.

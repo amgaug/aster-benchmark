@@ -1,0 +1,16 @@
+KEY POINTS:
+- Ramona Osei, founder of Fieldnote, a B2B analytics tool with $40,000 monthly recurring revenue (MRR)
+- Osei built Fieldnote to solve her own problem of pulling data from multiple sources for the executive team, initially as a personal script and later a polished product
+- Fieldnote was launched on Product Hunt in September 2019, receiving 300 upvotes and securing her first five paying customers
+- The product offered a basic interface with four data sources, generating weekly PDFs and emails, and was initially opinionated due to its simplicity
+- Osei quit her job after five thousand MRR was achieved, emphasizing the importance of hitting this milestone before scaling
+- Fieldnote's growth was primarily driven by word of mouth, with significant acceleration from adding Slack integration and introducing annual billing
+- The company offers three pricing tiers, with most revenue coming from the Growth tier for B2B SaaS companies between 15 and 200 employees
+- Osei's biggest challenge is managing the demands of enterprise customers for customization, which can detract from the product's focus on smaller customers
+- She advises founders to charge more than they think, get out of their email inbox, and find and solve boring, useful problems
+
+ACTION ITEMS:
+- None
+
+DECISIONS MADE:
+- Osei decided to quit her job after achieving five thousand MRR

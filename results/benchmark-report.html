@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Apple Intelligence vs Cloud AI: Transcript Summarization Benchmark</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: #f8f7f5;
+    color: #1a1a1a;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    line-height: 1.6;
+  }
+
+  /* Hero */
+  .hero {
+    background: #fff;
+    border-bottom: 1px solid #e5e3df;
+    padding: 64px 24px 56px;
+    text-align: center;
+  }
+
+  .byline {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #7c6aff;
+    margin-bottom: 20px;
+  }
+
+  h1 {
+    font-size: clamp(26px, 4vw, 44px);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    margin-bottom: 16px;
+    color: #111;
+  }
+
+  .subtitle {
+    font-size: 17px;
+    color: #555;
+    max-width: 580px;
+    margin: 0 auto 44px;
+  }
+
+  .hero-stats {
+    display: flex;
+    justify-content: center;
+    gap: 0;
+    flex-wrap: wrap;
+    border: 1px solid #e5e3df;
+    border-radius: 12px;
+    overflow: hidden;
+    max-width: 640px;
+    margin: 0 auto;
+    background: #fff;
+  }
+
+  .hero-stat {
+    flex: 1;
+    min-width: 120px;
+    padding: 20px 16px;
+    border-right: 1px solid #e5e3df;
+    text-align: center;
+  }
+  .hero-stat:last-child { border-right: none; }
+
+  .hero-stat-num {
+    font-size: 28px;
+    font-weight: 700;
+    color: #111;
+    letter-spacing: -0.02em;
+    display: block;
+  }
+
+  .hero-stat-label {
+    font-size: 11px;
+    color: #888;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-top: 2px;
+  }
+
+  /* Layout */
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  section {
+    padding: 56px 0;
+    border-bottom: 1px solid #e5e3df;
+  }
+
+  h2 {
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    margin-bottom: 6px;
+    color: #111;
+  }
+
+  .section-intro {
+    color: #666;
+    margin-bottom: 32px;
+    font-size: 15px;
+  }
+
+  /* Findings */
+  .findings-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 16px;
+    margin-bottom: 32px;
+  }
+
+  .finding-card {
+    background: #fff;
+    border: 1px solid #e5e3df;
+    border-radius: 10px;
+    padding: 20px;
+  }
+
+  .finding-card.warning { border-left: 3px solid #e53e3e; }
+  .finding-card.positive { border-left: 3px solid #38a169; }
+
+  .finding-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #888;
+    margin-bottom: 8px;
+  }
+
+  .finding-card.warning .finding-label { color: #e53e3e; }
+  .finding-card.positive .finding-label { color: #38a169; }
+
+  .finding-title {
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 6px;
+    color: #111;
+    line-height: 1.3;
+  }
+
+  .finding-body {
+    font-size: 13px;
+    color: #555;
+    line-height: 1.6;
+  }
+
+  .finding-body strong { color: #111; }
+
+  /* Callout */
+  .callout {
+    background: #fff8f8;
+    border: 1px solid #feb2b2;
+    border-left: 4px solid #e53e3e;
+    border-radius: 8px;
+    padding: 18px 20px;
+    margin: 24px 0;
+  }
+
+  .callout-title {
+    font-weight: 700;
+    color: #c53030;
+    margin-bottom: 6px;
+    font-size: 14px;
+  }
+
+  .callout-body { font-size: 13px; color: #555; line-height: 1.7; }
+  .callout-body strong { color: #111; }
+
+  /* Chart */
+  .chart-box {
+    background: #fff;
+    border: 1px solid #e5e3df;
+    border-radius: 10px;
+    padding: 28px;
+    margin-bottom: 28px;
+  }
+
+  .chart-box-title { font-size: 14px; font-weight: 600; color: #111; margin-bottom: 4px; }
+  .chart-box-sub { font-size: 12px; color: #888; margin-bottom: 24px; }
+  .chart-canvas-wrap { position: relative; height: 380px; }
+
+  /* Score bars */
+  .score-bars { display: flex; flex-direction: column; gap: 12px; }
+
+  .score-row {
+    display: grid;
+    grid-template-columns: 180px 1fr 48px;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .score-label { font-size: 13px; color: #333; font-weight: 500; text-align: right; }
+
+  .badge {
+    display: inline-block;
+    font-size: 9px;
+    padding: 2px 6px;
+    border-radius: 4px;
+    margin-left: 5px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    vertical-align: middle;
+  }
+
+  .badge-local { background: #ebf4ff; color: #2b6cb0; }
+  .badge-cloud { background: #f0ebff; color: #6b46c1; }
+
+  .bar-track {
+    height: 8px;
+    background: #eee;
+    border-radius: 100px;
+    overflow: hidden;
+  }
+
+  .bar-fill { height: 100%; border-radius: 100px; }
+
+  .score-pct { font-size: 13px; font-weight: 600; color: #333; }
+
+  /* Divider between local/cloud groups */
+  .bar-divider {
+    grid-column: 1 / -1;
+    border: none;
+    border-top: 1px dashed #e5e3df;
+    margin: 4px 0;
+  }
+
+  /* Table */
+  .table-wrap {
+    overflow-x: auto;
+    border: 1px solid #e5e3df;
+    border-radius: 10px;
+    background: #fff;
+  }
+
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  thead { background: #f8f7f5; }
+
+  th {
+    padding: 12px 16px;
+    text-align: left;
+    font-weight: 600;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #888;
+    border-bottom: 1px solid #e5e3df;
+    white-space: nowrap;
+  }
+
+  td {
+    padding: 12px 16px;
+    border-bottom: 1px solid #f0eeeb;
+    color: #333;
+    white-space: nowrap;
+  }
+
+  tr:last-child td { border-bottom: none; }
+  tbody tr:hover { background: #fafaf8; }
+
+  .sc { font-weight: 600; font-variant-numeric: tabular-nums; }
+  .hi { color: #276749; }
+  .md { color: #975a16; }
+  .lo { color: #c53030; }
+  .na { color: #aaa; font-style: italic; }
+
+  .type-badge {
+    font-size: 10px;
+    padding: 2px 7px;
+    border-radius: 4px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  /* Method */
+  .method-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 14px;
+    margin: 24px 0;
+  }
+
+  .method-card {
+    background: #fff;
+    border: 1px solid #e5e3df;
+    border-radius: 8px;
+    padding: 18px;
+  }
+
+  .method-num {
+    font-size: 26px;
+    font-weight: 800;
+    color: #7c6aff;
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  .method-label { font-size: 13px; font-weight: 600; color: #111; margin-bottom: 4px; }
+  .method-desc { font-size: 12px; color: #666; line-height: 1.5; }
+
+  .note-box {
+    background: #fff;
+    border: 1px solid #e5e3df;
+    border-radius: 8px;
+    padding: 16px 20px;
+    font-size: 13px;
+    color: #666;
+    line-height: 1.6;
+    margin-top: 16px;
+  }
+
+  .note-box strong { color: #333; }
+
+  /* CTA */
+  .cta-section {
+    background: #fff;
+    border: 1px solid #e5e3df;
+    border-radius: 12px;
+    padding: 40px;
+    text-align: center;
+    margin-top: 56px;
+  }
+
+  .cta-logo { font-size: 28px; margin-bottom: 12px; color: #7c6aff; font-weight: 800; }
+  .cta-title { font-size: 22px; font-weight: 700; margin-bottom: 10px; color: #111; }
+  .cta-body { color: #666; margin-bottom: 28px; font-size: 15px; max-width: 480px; margin-left: auto; margin-right: auto; }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 11px 22px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: opacity 0.15s;
+  }
+
+  .btn:hover { opacity: 0.85; }
+  .btn-primary { background: #7c6aff; color: #fff; }
+  .btn-secondary { background: #f0eeeb; color: #333; border: 1px solid #e5e3df; margin-left: 10px; }
+
+  footer {
+    text-align: center;
+    padding: 32px 24px;
+    color: #aaa;
+    font-size: 12px;
+    border-top: 1px solid #e5e3df;
+    background: #fff;
+  }
+
+  footer a { color: #7c6aff; text-decoration: none; }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="byline">Research by Aster &middot; June 2026</div>
+  <h1>We benchmarked Apple Intelligence<br>against Claude and GPT-4 on real transcripts</h1>
+  <p class="subtitle">Meeting notes, podcast interviews, and strategy discussions — the content Aster users actually record. Here's what we found.</p>
+  <div class="hero-stats">
+    <div class="hero-stat">
+      <span class="hero-stat-num">7</span>
+      <span class="hero-stat-label">Models tested</span>
+    </div>
+    <div class="hero-stat">
+      <span class="hero-stat-num">4</span>
+      <span class="hero-stat-label">Transcript types</span>
+    </div>
+    <div class="hero-stat">
+      <span class="hero-stat-num">3</span>
+      <span class="hero-stat-label">Apple variants</span>
+    </div>
+    <div class="hero-stat">
+      <span class="hero-stat-num">$0</span>
+      <span class="hero-stat-label">Cost on-device</span>
+    </div>
+  </div>
+</div>
+
+<!-- Context -->
+<section>
+  <div class="container">
+    <h2>Why we ran this</h2>
+    <p class="section-intro">Aster uses Apple Intelligence to summarize recordings locally — no API key required, nothing leaves your Mac. Before shipping, we wanted to know exactly how much quality users trade off compared to a cloud model. We didn't guess.</p>
+    <p style="font-size:15px;color:#444;line-height:1.7;">We used four real-world transcript types: a <strong>product sync meeting</strong> (structured, multiple action items), an <strong>Indie Hackers podcast interview</strong> (two-speaker, conversational), a <strong>technical tutorial walkthrough</strong> (dense with step-by-step instructions), and an <strong>investor strategy discussion</strong> (dense with specific numbers and decisions). These reflect what Aster users actually record.</p>
+  </div>
+</section>
+
+<!-- Findings -->
+<section>
+  <div class="container">
+    <h2>Key findings</h2>
+    <p class="section-intro">The five things that surprised us most.</p>
+
+    <div class="findings-grid">
+      <div class="finding-card warning">
+        <div class="finding-label">Hallucination</div>
+        <div class="finding-title">Apple adds specific dates that aren't in the transcript</div>
+        <div class="finding-body">Our podcast transcript said "about 2.5 years ago." Apple wrote <strong>"September 2021"</strong> (default) and <strong>"September 2019"</strong> (structured prompting) — confident, specific, wrong. Cloud models wrote "approximately 2.5 years ago." This was consistent across every Apple variant.</div>
+      </div>
+
+      <div class="finding-card warning">
+        <div class="finding-label">Gap size</div>
+        <div class="finding-title">The quality gap is 25–30 points, not 5–10</div>
+        <div class="finding-body">Apple Intelligence averages <strong>67–73%</strong> relative to Opus. We expected something closer to 85–90%. None of our prompting improvements — JSON output constraints, chunking with synthesis — closed the gap in a meaningful way.</div>
+      </div>
+
+      <div class="finding-card warning">
+        <div class="finding-label">Apple Reliability</div>
+        <div class="finding-title">Apple's structured output failed entirely on the hardest transcript</div>
+        <div class="finding-body">Apple's JSON-prompting variant produced a <strong>blank output</strong> on the strategy discussion — the most complex input. Either it hit a context limit or the JSON was malformed. Apple's reliability degrades significantly on long or dense transcripts; cloud models had no such failures.</div>
+      </div>
+
+      <div class="finding-card positive">
+        <div class="finding-label">Bright spot</div>
+        <div class="finding-title">Apple handles structured meeting notes well</div>
+        <div class="finding-body">On the product sync meeting — short, single-speaker, action-item-rich — Apple chunked scored <strong>80%</strong> and the strategy discussion scored <strong>88%</strong>. Apple is meaningfully better when the transcript has clear structure and doesn't require tracking who said what.</div>
+      </div>
+
+      <div class="finding-card positive">
+        <div class="finding-label">Cloud tier</div>
+        <div class="finding-title">Haiku and GPT-4o are essentially tied</div>
+        <div class="finding-body">Both score around 87–88%. Haiku is cheaper and faster. If you're adding a cloud API key, Haiku gives you nearly everything GPT-4o gives you for less cost. Sonnet at 93% is meaningfully better — especially on two-speaker interview transcripts.</div>
+      </div>
+
+      <div class="finding-card warning">
+        <div class="finding-label">Chunking tradeoff</div>
+        <div class="finding-title">Chunking helps structure, damages conversations</div>
+        <div class="finding-body">Map-reduce chunking improved Apple's strategy score to 88% — but <strong>dropped its podcast score to 50%</strong>. The synthesis pass introduced speaker misattribution errors. Chunking is not a general-purpose fix for Apple on conversational transcripts.</div>
+      </div>
+
+      <div class="finding-card positive">
+        <div class="finding-label">Single-speaker</div>
+        <div class="finding-title">Remove two-speaker content and Apple hits ~80%</div>
+        <div class="finding-body">Apple's 67–73% average is pulled down almost entirely by the podcast — its only two-speaker input. On single-speaker content (technical walkthrough, strategy discussion, meeting notes), Apple averages <strong>74–80%</strong>, meaningfully closer to Haiku's 88%. The gap is a speaker-tracking problem as much as a model quality problem.</div>
+      </div>
+    </div>
+
+    <div class="callout">
+      <div class="callout-title">The hallucination pattern in detail</div>
+      <div class="callout-body">
+        Across all three Apple variants, the consistent failure mode was <strong>filling in plausible-sounding details</strong> that weren't in the transcript. Beyond the date hallucinations, the chunked variant invented a pricing tier ("Annual: $350/month") not mentioned in the source, and misattributed the founder's $50/month initial price to the interviewer. Cloud models never added details not present in the source. For meeting notes and interview transcripts — where accuracy is what actually matters — this is the most important finding.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Next steps -->
+<section>
+  <div class="container">
+    <h2>What we want to explore next</h2>
+    <p class="section-intro">Three approaches that could close the gap — and why we haven't ruled them out.</p>
+
+    <div class="findings-grid">
+      <div class="finding-card">
+        <div class="finding-label">Architecture</div>
+        <div class="finding-title">Speaker diarization before summarization</div>
+        <div class="finding-body">Right now we feed Apple the raw transcript. A pre-processing pass that labels each line by speaker — using WhisperKit's diarization output — would give Apple cleaner input and reduce the misattribution errors we saw on the podcast. We haven't tested this yet.</div>
+      </div>
+
+      <div class="finding-card">
+        <div class="finding-label">Prompting</div>
+        <div class="finding-title">Instruction fine-tuning via system prompts</div>
+        <div class="finding-body">We used the same system prompt across all models. Apple's Foundation Models framework supports custom instructions per session — a prompt specifically tuned to Apple's hallucination patterns (e.g. "never infer dates not stated") might meaningfully reduce errors without changing the model.</div>
+      </div>
+
+      <div class="finding-card">
+        <div class="finding-label">Hybrid</div>
+        <div class="finding-title">Apple for extraction, cloud for synthesis</div>
+        <div class="finding-body">Apple scored well at pulling structured facts from clean input. A hybrid approach — use Apple to extract key points locally, then pass only those bullet points to a cloud model for synthesis — could capture Apple's privacy benefit while using cloud quality only where it matters.</div>
+      </div>
+
+      <div class="finding-card">
+        <div class="finding-label">Context signals</div>
+        <div class="finding-title">Use Calendar and audio source to tell Apple what it's summarizing</div>
+        <div class="finding-body">Apple was never told whether it was summarizing a meeting, a podcast, or a solo walkthrough. Syncing with Apple Calendar (attendee count) and detecting audio source (mic vs. system audio) gives Aster enough signal to pre-populate the model's instructions: <em>"This is a 1:1 meeting with two speakers"</em> or <em>"This is system audio from a video — one external speaker."</em> Based on the single-speaker scores, this could push Apple's real-world average well above its 67–73% benchmark headline.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Chart -->
+<section>
+  <div class="container">
+    <h2>Results by transcript type</h2>
+    <p class="section-intro">Scores out of 50, relative to Opus (100% baseline). Hover bars for details.</p>
+
+    <div class="chart-box">
+      <div class="chart-box-title">All models &times; all transcript types</div>
+      <div class="chart-box-sub">5 scoring dimensions &times; 10 points each: key point coverage, action items, information accuracy, conciseness, hallucination check</div>
+      <div class="chart-canvas-wrap"><canvas id="benchmarkChart"></canvas></div>
+    </div>
+
+    <div class="score-bars">
+      <div class="score-row">
+        <div class="score-label">Apple default <span class="badge badge-local">ON-DEVICE</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:67%;background:#4299e1"></div></div>
+        <div class="score-pct">67%</div>
+      </div>
+      <div class="score-row">
+        <div class="score-label">Apple structured <span class="badge badge-local">ON-DEVICE</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:68%;background:#63b3ed"></div></div>
+        <div class="score-pct">68%</div>
+      </div>
+      <div class="score-row">
+        <div class="score-label">Apple chunked <span class="badge badge-local">ON-DEVICE</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:73%;background:#90cdf4"></div></div>
+        <div class="score-pct">73%</div>
+      </div>
+      <hr class="bar-divider">
+      <div class="score-row">
+        <div class="score-label">GPT-4o <span class="badge badge-cloud">CLOUD</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:87%;background:#68d391"></div></div>
+        <div class="score-pct">87%</div>
+      </div>
+      <div class="score-row">
+        <div class="score-label">Claude Haiku <span class="badge badge-cloud">CLOUD</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:88%;background:#f6ad55"></div></div>
+        <div class="score-pct">88%</div>
+      </div>
+      <div class="score-row">
+        <div class="score-label">Claude Sonnet <span class="badge badge-cloud">CLOUD</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:93%;background:#9f7aea"></div></div>
+        <div class="score-pct">93%</div>
+      </div>
+      <div class="score-row">
+        <div class="score-label">Claude Opus <span class="badge badge-cloud">CLOUD</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:100%;background:#7c6aff"></div></div>
+        <div class="score-pct">100%</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Table -->
+<section>
+  <div class="container">
+    <h2>Full scorecard</h2>
+    <p class="section-intro">All models &times; all transcript types. Scores out of 50. * = blank output.</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Model</th>
+            <th>Approach</th>
+            <th>Meeting notes</th>
+            <th>Podcast interview</th>
+            <th>Tech walkthrough</th>
+            <th>Strategy discussion</th>
+            <th>Avg</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="font-weight:600">Apple Intelligence</td>
+            <td><span class="type-badge" style="background:#ebf4ff;color:#2b6cb0">Default</span></td>
+            <td class="sc md">36</td>
+            <td class="sc lo">30</td>
+            <td class="sc lo">32</td>
+            <td class="sc md">36</td>
+            <td class="sc md">33.5</td>
+          </tr>
+          <tr>
+            <td style="font-weight:600">Apple Intelligence</td>
+            <td><span class="type-badge" style="background:#ebf4ff;color:#2b6cb0">Structured</span></td>
+            <td class="sc md">39</td>
+            <td class="sc lo">28</td>
+            <td class="sc md">35</td>
+            <td class="sc na">0*</td>
+            <td class="sc md">~34</td>
+          </tr>
+          <tr>
+            <td style="font-weight:600">Apple Intelligence</td>
+            <td><span class="type-badge" style="background:#ebf4ff;color:#2b6cb0">Chunked</span></td>
+            <td class="sc md">40</td>
+            <td class="sc lo">25</td>
+            <td class="sc md">36</td>
+            <td class="sc hi">44</td>
+            <td class="sc md">36</td>
+          </tr>
+          <tr style="border-top:2px solid #e5e3df">
+            <td style="font-weight:600">GPT-4o</td>
+            <td><span class="type-badge" style="background:#f0fff4;color:#276749">Cloud</span></td>
+            <td class="sc hi">43</td>
+            <td class="sc hi">42</td>
+            <td class="sc hi">44</td>
+            <td class="sc hi">44</td>
+            <td class="sc hi">43.25</td>
+          </tr>
+          <tr>
+            <td style="font-weight:600">Claude Haiku</td>
+            <td><span class="type-badge" style="background:#fffaf0;color:#975a16">Cloud</span></td>
+            <td class="sc hi">44</td>
+            <td class="sc hi">44</td>
+            <td class="sc hi">43</td>
+            <td class="sc hi">44</td>
+            <td class="sc hi">43.75</td>
+          </tr>
+          <tr>
+            <td style="font-weight:600">Claude Sonnet</td>
+            <td><span class="type-badge" style="background:#faf5ff;color:#6b46c1">Cloud</span></td>
+            <td class="sc hi">46</td>
+            <td class="sc hi">46</td>
+            <td class="sc hi">46</td>
+            <td class="sc hi">47</td>
+            <td class="sc hi">46.25</td>
+          </tr>
+          <tr>
+            <td style="font-weight:600">Claude Opus</td>
+            <td><span class="type-badge" style="background:#f0ebff;color:#553c9a">Judge / Baseline</span></td>
+            <td class="sc hi">50</td>
+            <td class="sc hi">50</td>
+            <td class="sc hi">50</td>
+            <td class="sc hi">50</td>
+            <td class="sc hi">50</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- Methodology -->
+<section>
+  <div class="container">
+    <h2>Methodology</h2>
+    <p class="section-intro">How we ran the benchmark.</p>
+
+    <div class="method-grid">
+      <div class="method-card">
+        <span class="method-num">4</span>
+        <div class="method-label">Transcript types</div>
+        <div class="method-desc">Product sync meeting, podcast interview, technical walkthrough, investor strategy call. Chosen to cover single-speaker, two-speaker, technical, and number-dense content.</div>
+      </div>
+      <div class="method-card">
+        <span class="method-num">5</span>
+        <div class="method-label">Scoring dimensions</div>
+        <div class="method-desc">Key point coverage, action item accuracy, information reconstruction, conciseness, hallucination check. Each 1–10 per transcript, 50 pts max.</div>
+      </div>
+      <div class="method-card">
+        <span class="method-num">3</span>
+        <div class="method-label">Apple variants</div>
+        <div class="method-desc">Default prompt; structured JSON output to constrain hallucinations; and a chunk-then-synthesize (map-reduce) pass for long content.</div>
+      </div>
+      <div class="method-card">
+        <span class="method-num">Opus</span>
+        <div class="method-label">As the judge</div>
+        <div class="method-desc">No objective ground truth exists for "good summary," so Opus output = 100% baseline. Limitation: may favor Claude's own output style.</div>
+      </div>
+    </div>
+
+    <div class="note-box">
+      <strong>Transparency:</strong> Apple Intelligence runs on-device via the Foundation Models framework (macOS 26 Tahoe, Apple Silicon). Cloud models used identical prompts and 2,048-token output limits. Apple was accessed via Swift scripts using <code>LanguageModelSession</code>. Scoring was performed by Sonnet — not Opus — so Sonnet's own scores should be treated as qualitative. All inputs and raw outputs are in the linked GitHub repository.
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<div class="container" style="padding-bottom:64px">
+  <div class="cta-section">
+    <div class="cta-logo">&#10022; Aster</div>
+    <div class="cta-title">Record it. Summarize it. Keep it private.</div>
+    <p class="cta-body">Aster is a macOS screen recorder that summarizes recordings using Apple Intelligence — on-device, private, free. Add your own Claude or GPT-4 key when you need higher accuracy.</p>
+    <a href="https://asterlabs.dev" class="btn btn-primary">Download for Mac &rarr;</a>
+    <a href="https://github.com/amgaug/aster" class="btn btn-secondary">View on GitHub</a>
+  </div>
+</div>
+
+<footer>
+  Benchmark conducted June 2026 &nbsp;&middot;&nbsp; <a href="https://asterlabs.dev">asterlabs.dev</a> &nbsp;&middot;&nbsp; <a href="https://share.asterlabs.app">share.asterlabs.app</a>
+</footer>
+
+<script>
+const ctx = document.getElementById('benchmarkChart').getContext('2d');
+
+new Chart(ctx, {
+  type: 'bar',
+  data: {
+    labels: ['Meeting Notes', 'Podcast Interview', 'Tech Walkthrough', 'Strategy Discussion'],
+    datasets: [
+      { label: 'Apple (default)',     data: [36, 30, 32, 36], backgroundColor: 'rgba(66,153,225,0.75)',  borderColor: '#4299e1', borderWidth: 1, borderRadius: 3 },
+      { label: 'Apple (structured)',  data: [39, 28, 35,  0], backgroundColor: 'rgba(99,179,237,0.75)',  borderColor: '#63b3ed', borderWidth: 1, borderRadius: 3 },
+      { label: 'Apple (chunked)',     data: [40, 25, 36, 44], backgroundColor: 'rgba(144,205,244,0.75)', borderColor: '#90cdf4', borderWidth: 1, borderRadius: 3 },
+      { label: 'GPT-4o',             data: [43, 42, 44, 44], backgroundColor: 'rgba(104,211,145,0.8)',  borderColor: '#48bb78', borderWidth: 1, borderRadius: 3 },
+      { label: 'Claude Haiku',       data: [44, 44, 43, 44], backgroundColor: 'rgba(246,173,85,0.8)',   borderColor: '#ed8936', borderWidth: 1, borderRadius: 3 },
+      { label: 'Claude Sonnet',      data: [46, 46, 46, 47], backgroundColor: 'rgba(159,122,234,0.8)',  borderColor: '#9f7aea', borderWidth: 1, borderRadius: 3 },
+      { label: 'Claude Opus',        data: [50, 50, 50, 50], backgroundColor: 'rgba(124,106,255,0.85)', borderColor: '#7c6aff', borderWidth: 1, borderRadius: 3 },
+    ]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: {
+      legend: {
+        position: 'bottom',
+        labels: { color: '#555', padding: 14, font: { size: 11 }, boxWidth: 11, boxHeight: 11 }
+      },
+      tooltip: {
+        backgroundColor: '#fff',
+        borderColor: '#e5e3df',
+        borderWidth: 1,
+        titleColor: '#111',
+        bodyColor: '#555',
+        callbacks: {
+          label: c => ` ${c.dataset.label}: ${c.parsed.y}/50 (${Math.round(c.parsed.y * 2)}%)`
+        }
+      }
+    },
+    scales: {
+      x: {
+        grid: { color: '#f0eeeb' },
+        ticks: { color: '#888', font: { size: 11 } }
+      },
+      y: {
+        min: 0, max: 50,
+        grid: { color: '#f0eeeb' },
+        ticks: { color: '#888', font: { size: 11 }, callback: v => v + '/50' }
+      }
+    }
+  }
+});
+</script>
+</body>
+</html>

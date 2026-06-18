@@ -1,0 +1,49 @@
+# Summary: Indie Hackers Weekly Ep. 214 — Ramona Osei (Fieldnote)
+
+## KEY POINTS
+
+**Origin & Problem**
+- Ramona Osei founded Fieldnote, a B2B analytics tool now at $40k MRR.
+- The problem came from her own experience doing growth at a Series B startup, where she spent ~6 hours every Friday manually pulling data from four sources into a Google Sheet to build an exec report.
+- She built the first version to solve her own problem — a script pulling from data sources into a formatted report. A friend with the same problem said she'd pay for it, sparking the idea.
+
+**Launch**
+- Built a polished version over ~3 months on nights/weekends while still employed (~2.5 years ago).
+- Launched on Product Hunt in September; got ~300 upvotes and first 5 paying customers at $100/month each ($500 MRR from day one).
+- Initial product connected to four data sources (Postgres, Google Analytics, Stripe, HubSpot), generated a weekly PDF report emailed to specified recipients. No dashboard or interactivity — intentionally opinionated to avoid configuration complexity and support burden.
+
+**Quitting Job**
+- Held onto her job until hitting $5k MRR (~8 months after launch). In hindsight she felt she could have quit earlier.
+
+**Growth Levers**
+- Year one growth was almost entirely word of mouth/referrals — people switching jobs and bringing the tool, or recommending it. Near-zero marketing spend.
+- Two acceleration moments:
+  1. **Slack integration** — posting report summaries into Slack channels put it in teams' communication flow, drove conversations, and created organic visibility/new demand.
+  2. **Annual billing** — added with a 20% discount; ~30% of new customers chose annual, improving cash flow and dramatically reducing churn.
+
+**Current Pricing & Customers**
+- Starter: $200/month (up to 5 data sources, 3 users).
+- Growth: $500/month (unlimited data sources, 10 users, Slack integration) — most revenue comes from this tier.
+- Enterprise: custom, starting ~$2,000/month.
+- Customers are almost entirely B2B SaaS companies (15–200 employees), specifically growth/revenue ops people who own the "Monday morning numbers" — semi-technical, time-poor, wanting things to just work.
+
+**Biggest Challenge**
+- The enterprise segment is demanding on support and customization; each enterprise customer wants something different, which risks pulling the product away from serving smaller customers.
+- Her approach: mostly say no to custom requests. Only builds a feature if ~5 enterprise customers request the same thing. Took a long time to get comfortable saying no to paying customers.
+
+**Advice for Founders**
+1. Charge more than you think you should — she started at $50/month and left money on the table.
+2. Talk to customers by phone, not just email — she still does a weekly customer call; her highest-leverage activity.
+3. "Boring is beautiful" — solve a boring, useful problem reliably rather than chasing interesting technical challenges nobody wants.
+
+## ACTION ITEMS
+None. (Listeners directed to getfieldnote.com — free trial, no credit card required; Ramona on Twitter @rosei.)
+
+## DECISIONS MADE
+*(Past decisions described by the guest, not made during the conversation)*
+- Built product as intentionally opinionated/non-configurable.
+- Waited until $5k MRR to quit her job.
+- Added Slack integration as a key feature.
+- Introduced annual billing with a 20% discount.
+- Adopted a three-tier pricing structure.
+- Adopted a policy of declining one-off enterprise custom feature requests.

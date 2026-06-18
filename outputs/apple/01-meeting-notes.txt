@@ -1,0 +1,21 @@
+**KEY POINTS:**
+
+*   Daniel is working on a new export pipeline that is currently facing issues with queue backing up when more than 50 concurrent exports occur. The queue is currently a single global queue, but Tom and Daniel are proposing a solution to shard the queue by user ID. This would prevent any user from starving everyone else.
+*   Priya is working on a design refresh for the onboarding flow. The new onboarding flow will collapse the four-step setup into two steps: account creation plus permissions, and the first recording. Priya has already finished the onboarding flow mocks and sent them to the team. Priya needs Daniel's team to implement the new flow, and Marcus to provide final copy from him for the two new screens.
+*   Marcus is running a Reddit campaign and is looking to double down on that by running a comparison post between local AI and cloud AI for video summarization. Marcus needs some test inputs and the API access to set up the comparison post.
+*   Tom is working on the enterprise pilot with Meridian. Tom has answered the easy questions on the security questionnaire and needs legal to look at about 12 questions. Meridian wants a pilot running by July 1st, which is tight but doable if legal turns around quickly. Tom also mentioned that Windows support is on the roadmap but not in the current release.
+
+**ACTION ITEMS:**
+
+*   Tom: Fix the export queue sharding by Friday, needs Daniel's sign-off on the schema PR today.
+*   Priya: Hand off the new onboarding flow to engineering Thursday, needs copy from Marcus by tomorrow.
+*   Marcus: Run the AI benchmark and set up the Reddit comparison post.
+*   Sarah: Loop in Rachel from legal on the Meridian security questionnaire today, flagging July 1st pilot deadline as urgent.
+*   Daniel: Review Tom's schema PR today and assign Jamie to the onboarding frontend work.
+*   Priya: Get a decision on the icon.
+
+**DECISIONS MADE:**
+
+*   None.
+
+**Note:** The document does not mention any decisions made during the meeting.

@@ -1,0 +1,18 @@
+**KEY POINTS:**
+
+*   **Q2 Performance:** Fieldnote achieved a 54% quarter-over-quarter growth in ARR, reaching $1.2 million. Net revenue retention (NRR) stood at 118%, indicating healthy customer expansion. Gross margin increased from 68% to 71%, driven by improved infrastructure efficiency. Customer count grew from 31 to 47, with 47 paying customers, and 29 on the Starter tier, 14 on the Growth tier, and 4 on the Enterprise tier.
+*   **Product Updates:** The API launch in mid-May significantly increased usage, with 12 customers building internal integrations. Fieldnote is evolving from a reporting tool to a data operating system, enhancing its value proposition.
+*   **Growth Pillars:** The company aims to highlight its NRR of 118%, API as a moat, enterprise motion, competitive advantage over Looker and Tableau, and a path to profitability.
+*   **Partnerships Strategy:** Fieldnote is exploring native integrations with CRM, project management, and payroll providers, aiming for zero-configuration experiences and distribution channels.
+*   **Financial Projections:** Fieldnote projects $1.85 million ARR for Q3, marking another 54% quarter-over-quarter growth. The company targets a $40 million pre-money valuation with Sequoia as the lead investor, co-investing with FirstRound.
+
+**ACTION ITEMS:**
+
+*   Prepare the investor update deck and finalize the presentation materials.
+*   Conduct a final run-through of the deck at 2 pm tomorrow.
+
+**DECISIONS MADE:**
+
+*   Fieldnote will raise $8 million at a $40 million pre-money valuation, with Sequoia as the lead investor and FirstRound as a co-investor.
+*   The company will focus on highlighting its NRR of 118%, API as a moat, enterprise motion, and a path to profitability during the investor update.
+*   Fieldnote will pursue native integrations with CRM, project management, and payroll providers, aiming for zero-configuration experiences and distribution channels.

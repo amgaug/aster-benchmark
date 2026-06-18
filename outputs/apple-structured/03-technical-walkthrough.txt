@@ -1,0 +1,17 @@
+KEY POINTS:
+- Setting up a Cloudflare Worker with R2 Storage and D1 Database involves several steps including authentication with Cloudflare, creating the Worker, setting up R2 and D1 databases, creating a database schema, and implementing endpoints for file uploads, metadata retrieval, and downloads.
+- Wrangler is the Cloudflare CLI that simplifies the setup process, and it requires Node 18 or later and a free Cloudflare account.
+- Once authenticated, the Worker is initialized using the wrangler init command with the 'Hello World' template, and necessary bindings are added to the wrangler.toml file for R2 and D1 databases.
+- The R2 bucket is created in the Cloudflare dashboard, and the D1 database is set up using the wrangler d1 create command. A simple uploads table is created in the local D1 database.
+- The Worker code is implemented with three endpoints: POST /upload for file uploads, GET /file/:id for metadata retrieval, and GET /download/:id for file downloads.
+- R2 has a 5GB object size limit for regular puts, so for larger files, multipart upload is recommended.
+- Testing the Worker locally can be done by running wrangler dev and performing POST, GET, and DELETE requests to verify functionality.
+- Deployment to production involves running wrangler deploy, which bundles the Worker and pushes it to Cloudflare's edge, and additional considerations such as authentication, CORS headers, error handling, and rate limiting should be addressed.
+- Cloudflare Workers offers free storage and operations for most indie projects, with specific pricing details for R2, D1, and Workers.
+- For troubleshooting, the Cloudflare Workers Discord and updated documentation are recommended resources.
+
+ACTION ITEMS:
+- None
+
+DECISIONS MADE:
+- Use Node 18 or later and a free Cloudflare account for the setup.

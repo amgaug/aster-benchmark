@@ -1,0 +1,19 @@
+KEY POINTS:
+- The export pipeline issue is due to a queue backing up with more than 50 concurrent exports and rate limits on the transcoding side.
+- Tom and Daniel propose sharding the queue by user ID to prevent starvation and estimate a day to two of work.
+- Priya has completed onboarding flow mocks, collapsing the four-step setup into two steps, and tested it with five users.
+- The new onboarding flow is expected to reduce the 40% drop-off at the permissions screen.
+- Marcus reported decent traction from the Reddit campaign with 1,200 new signups and suggested running a comparison post on local AI versus cloud AI.
+- Meridian requires a pilot running by July 1st, with 47 security questionnaire questions needing legal review.
+- Priya requested a decision on the icon after three weeks of debate.
+
+ACTION ITEMS:
+- Tom needs Daniel's sign-off on the schema PR today.
+- Priya needs Marcus's final copy of the new screens by tomorrow EOD.
+- Marcus is setting up the AI benchmark and Reddit comparison post.
+- Sarah is looping in Rachel from legal on the Meridian security questionnaire.
+- Daniel is reviewing Tom's schema PR today and assigning Jamie to the onboarding frontend work.
+- Sarah will post the icon options for an async vote in Slack by end of Thursday.
+
+DECISIONS MADE:
+- An async vote in Slack will be held to decide on the icon options.

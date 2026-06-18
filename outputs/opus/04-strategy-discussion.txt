@@ -1,0 +1,79 @@
+# Investor Update Prep — Summary
+
+## KEY POINTS
+
+**Q2 Financial Performance (Chris)**
+- Q2 revenue: $1.2M ARR, up from $780k in Q1 (54% QoQ growth)
+- Net Revenue Retention (NRR): 118% — existing customers expanding faster than churn
+- Gross margin: 71%, up from 68% in Q1 (infrastructure efficiency)
+- Burn: $340k/month; runway: 14 months at current burn
+- Customer count: 47 paying, up from 31 in Q1
+
+**Customer Tier Breakdown**
+- Starter: 29 customers @ $500/month
+- Growth: 14 customers @ $1,500/month
+- Enterprise: 4 customers averaging $8,200/month, representing ~$400k of the $1.2M ARR
+- Largest Enterprise account: ~$200k ARR, just signed a 2-year renewal
+- Enterprise concentration anticipated as an investor concern; planned response is that it's natural for the growth phase and 118% NRR shows accounts are healthy
+
+**Product Update (Lena)**
+- API launched mid-May, driving unanticipated usage
+- 12 customers using the API for internal integrations
+- Positioning: shift from "weekly report" to "data operating system"; API raises switching cost / becomes part of customer tech stack
+- API customers take longer to onboard and need more support, but have had zero churn since launch
+
+**Narrative Pillars for Investor Call**
+1. NRR of 118% demonstrating product-market fit in core ICP
+2. API as moat expansion and driver from 71% toward 80%+ gross margin
+3. Enterprise motion as proof of upmarket potential
+
+**Competitive Positioning**
+- Differentiation from Looker/Tableau: those require a data team; Fieldnote is self-serve for the business user — different buyers, different problems
+
+**Path to Profitability**
+- Currently ~3.5x ARR-to-annualized-burn
+- Breakeven requires ~$5M ARR with roughly flat headcount
+- Timeline: ~18 months at 54% growth; ~24 months in conservative scenario
+- Current runway only 14 months — driving the raise
+
+**Unit Economics**
+- Blended CAC: $4,200; LTV: over $60k; LTV:CAC ratio of ~14x
+
+**Burn Justification**
+- 14 employees, 8 in engineering; R&D investment produced the API/moat
+- Burn ratio improves as revenue scales
+
+**Q3 Projection**
+- $1.85M ARR target (another ~54% quarter)
+- Based on $820k qualified pipeline at 35% historical win rate (~$287k new ARR) plus 15–20% expansion
+- Two consecutive 50%+ growth quarters as a strong Series A story
+
+**Partnerships Strategy (Lena)**
+- In talks with three tools customers use: a CRM, a project management tool, a payroll provider
+- Goal: native, zero-configuration integrations and marketplace distribution
+- CRM partnership closest — two calls held, ~60% likelihood by end of quarter
+- New Head of Partnerships role planned
+
+**The Raise**
+- Raising $8M at $40M pre-money (~33x ARR; comparable range 25–40x)
+- Sequoia leading ($5M), co-investing with FirstRound
+- Extends runway to 32 months; funds 6 hires: 2 engineering, 2 sales, 1 customer success, 1 Head of Partnerships
+
+## ACTION ITEMS
+- Update the deck to reflect everything discussed (all participants)
+- Lead with NRR (118%) on the investor call
+- Include the Looker/Tableau differentiation answer verbatim in the deck
+- Make LTV:CAC (14x) prominent in the deck
+- Mention partnerships strategy generally but **not** the specific CRM partner unless asked
+- Do not over-index on unsigned CRM partnership
+- Final run-through scheduled tomorrow at 2pm before the call (Nadia, Chris, Lena confirmed)
+
+## DECISIONS MADE
+- Lead the investor call narrative with NRR (118%)
+- Adopt three growth pillars: NRR/product-market fit, API as moat/margin driver, Enterprise upmarket motion
+- Add competitive landscape (Looker/Tableau) response to the deck verbatim
+- Address Enterprise concentration with the "healthy expansion + 118% NRR" framing
+- Frame API as "data operating system" shift
+- Mention partnerships strategy without naming the specific partner; omit unless investors ask
+- Target raise: $8M at $40M pre-money, Sequoia leading $5M with FirstRound co-investing
+- Hold final prep run-through tomorrow at 2pm

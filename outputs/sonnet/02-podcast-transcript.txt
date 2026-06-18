@@ -1,0 +1,39 @@
+## KEY POINTS
+
+- **Founder & Product:** Ramona Osei built Fieldnote, a B2B analytics tool currently at $40k MRR, founded approximately 2.5 years before the recording.
+- **Origin:** Ramona identified the problem while working in growth at a Series B startup, spending ~6 hours every Friday manually compiling reports from four data sources. The initial version was a personal script; a friend's interest triggered the decision to productize it.
+- **Early Build:** Spent 3 months building a polished version nights and weekends while still employed. Launched on Product Hunt, received ~300 upvotes, and landed 5 paying customers at $100/month each = **$500 MRR on day one**.
+- **Initial Product:** Connected to Postgres, Google Analytics, Stripe, and HubSpot; generated a weekly PDF report delivered by email. No dashboard or interactivity — intentionally opinionated to reduce complexity and support burden.
+- **Quitting Her Job:** Left her employer after reaching **$5k MRR**, approximately 8 months post-launch. Acknowledges she could have left sooner.
+- **Growth Drivers:**
+  - *Year one:* Almost entirely word of mouth and referrals; users changed jobs and brought Fieldnote with them.
+  - *Slack integration:* Posting report summaries to Slack channels put the product in team communication flows, sparked organic discovery by non-users, and turned reports into conversations.
+  - *Annual billing:* Offering a 20% discount for annual payment resulted in ~30% of new customers choosing annual, improving cash flow and significantly reducing churn.
+- **Current Pricing:**
+  - Starter: $200/month — up to 5 data sources, 3 users
+  - Growth: $500/month — unlimited data sources, 10 users, Slack integration (majority of revenue)
+  - Enterprise: Custom pricing, starting ~$2,000/month
+- **Customer Profile:** B2B SaaS companies with 15–200 employees; buyers are growth and revenue ops professionals who are time-poor, moderately technical (spreadsheets/some SQL), and want reliability over configurability.
+- **Current Challenge:** Enterprise customers generate strong revenue but demand heavy support and custom features, creating tension with serving the core SMB customer base.
+- **Enterprise Feature Policy:** Default answer to one-off custom feature requests is "no." Will build a feature only if multiple (e.g., five) enterprise customers request the same thing.
+- **Founder Advice:**
+  1. Charge more than you think you should — initial $50/month pricing left significant money on the table.
+  2. Talk to customers by phone regularly — Ramona still does one customer call per week and considers it her highest-leverage activity.
+  3. Embrace boring problems — reliable solutions to unglamorous problems beat chasing interesting tech with no demand.
+
+---
+
+## ACTION ITEMS
+
+- **Listeners/prospective users:** Try Fieldnote's free trial (no credit card required) at getfieldnote.com.
+- **Ramona (ongoing):** Continue weekly customer calls; maintain enterprise feature discipline by defaulting to "no" on single-customer requests.
+
+---
+
+## DECISIONS MADE
+
+- Ramona decided to productize after a friend confirmed she would pay for the tool.
+- Set the quit-job trigger at $5k MRR.
+- Chose to keep the product intentionally opinionated (no dashboard/configurability) as a deliberate design philosophy.
+- Adopted annual billing with a 20% discount, which was initially an experiment but became standard practice after strong uptake.
+- Established a policy of declining custom enterprise feature requests unless multiple customers share the same need.

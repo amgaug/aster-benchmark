@@ -1,0 +1,76 @@
+PODCAST TRANSCRIPT — "Indie Hackers Weekly" Episode 214
+Host: Jordan Bell
+Guest: Ramona Osei, founder of Fieldnote (B2B analytics tool, $40k MRR)
+
+---
+
+Jordan: Welcome back to Indie Hackers Weekly. I'm here with Ramona Osei who built Fieldnote, which is a B2B analytics tool that just crossed forty thousand dollars in monthly recurring revenue. Ramona, welcome to the show.
+
+Ramona: Thanks Jordan, happy to be here.
+
+Jordan: So let's just start at the beginning. What was the problem you were trying to solve when you started Fieldnote?
+
+Ramona: Yeah so the backstory is I was working at a Series B startup doing growth, and every week I had to pull together this report for the exec team. And it was just — it was brutal. Like I'm spending six hours every Friday pulling data from four different sources, formatting it in a Google Sheet, writing the narrative around it. And the next week I'm doing the same thing. And I just thought, this is insane, there has to be a better way.
+
+Jordan: So you built it for yourself first?
+
+Ramona: Basically yeah. I mean I built the first version just to solve my own problem. It was really just a script that pulled from our data sources and dumped it into a formatted report. But I showed it to a friend who was doing the same thing at a different company and she was like, I would pay for this. And that was kind of the lightbulb moment.
+
+Jordan: When did you decide to actually make it a product?
+
+Ramona: So this was about two and a half years ago. I was still employed at the time. I spent about three months building a more polished version on nights and weekends. I launched on Product Hunt in September of that year. Got like 300 upvotes, which honestly was more than I expected, and I got my first five paying customers from that launch. They were each paying a hundred dollars a month, so five hundred dollars MRR from day one.
+
+Jordan: That's a great start. What was the product at that point?
+
+Ramona: It was pretty basic. You could connect to four data sources — Postgres, Google Analytics, Stripe, and HubSpot. You'd define your metrics, and it would generate a weekly PDF report and email it to whoever you specified. No dashboard, no interactivity, just a report. Very opinionated.
+
+Jordan: And that worked?
+
+Ramona: It worked really well, actually. The opinionatedness was a feature, not a bug. People didn't want to configure things. They wanted the report to just show up in their inbox on Monday morning. The moment you add configurability you add complexity and you add support burden.
+
+Jordan: When did you quit your job?
+
+Ramona: I held on until we hit five thousand MRR. That took about eight months from launch. Looking back I probably could have quit earlier, I was being a bit conservative. But five thousand felt like a real number.
+
+Jordan: How did you grow from five thousand to forty thousand? What were the main levers?
+
+Ramona: The biggest thing was word of mouth. The first year especially, almost all of our growth was just referrals. Someone at a company would use it, they'd change jobs, they'd bring it to the new company. Or they'd mention it to someone in their network. I spent almost nothing on marketing in year one.
+
+Jordan: Was there a specific moment where growth accelerated?
+
+Ramona: Yeah, two moments. The first was when we added Slack integration. So instead of just emailing the report, we'd post a summary to a Slack channel. That sounds simple but it completely changed how people used the product. Because now it's in the flow of where teams already communicate. The report becomes a conversation. People are reacting to it, commenting on it, asking questions about specific numbers. And then the people who weren't originally using Fieldnote start seeing it in Slack and they ask, what is this, how do I get this for my team?
+
+Jordan: Classic distribution through the existing tool.
+
+Ramona: Exactly. The second moment was when we started doing annual billing. We'd been monthly only and I added annual as an option, just kind of as an experiment. Twenty percent discount for paying a year upfront. And we immediately had like thirty percent of new customers choosing annual. Which is obviously great for cash flow but it also reduced churn dramatically because people don't cancel something they've already paid for a year.
+
+Jordan: What's your current pricing?
+
+Ramona: We have three tiers. Starter is two hundred a month, which gives you up to five data sources and three users. Growth is five hundred a month, unlimited data sources, ten users, and you get the Slack integration. Enterprise is custom, starts around two thousand. Most of our revenue is on Growth.
+
+Jordan: What does the customer profile look like?
+
+Ramona: It's almost entirely B2B SaaS companies between like fifteen and two hundred employees. Specifically the growth and revenue ops people at those companies. The person who is responsible for the Monday morning numbers. They're usually not super technical — they know their way around a spreadsheet, they might know some SQL, but they're not engineers. And they are time-poor and they want things to just work.
+
+Jordan: What's your biggest challenge right now?
+
+Ramona: Honestly it's the enterprise segment. We've got a few enterprise customers and they're great for revenue but they're really demanding on support and customization. Every enterprise customer wants something slightly different. And that's fine at two thousand a month, but it starts to pull the product in directions that don't serve the smaller customers. I'm constantly navigating that tension.
+
+Jordan: How do you handle it?
+
+Ramona: Mostly I try to say no. Like the answer is almost always no to custom features. If five enterprise customers are asking for the same thing, sure, we'll build it. But one customer asking for something? It's usually a no. It took me a long time to get comfortable saying no to paying customers.
+
+Jordan: Any advice for founders who are just starting out?
+
+Ramona: A few things. One — charge more than you think you should. My initial pricing was fifty dollars a month and I left so much money on the table. People who are solving a real problem can charge real money. Two — get out of your email inbox and talk to customers on the phone. I do a customer call every week, even now at forty thousand MRR. It is the highest-leverage thing I do. Three — boring is beautiful. Fieldnote is not a glamorous product. It is a very boring product that does a very useful thing reliably. I've seen so many founders chase interesting technical problems and build things nobody wants. Find the boring problem, solve it well, charge appropriately.
+
+Jordan: Love it. Ramona, where can people find you and Fieldnote?
+
+Ramona: Fieldnote is at getfieldnote.com. I'm on Twitter at rosei. And we have a free trial, no credit card required, so if the Monday morning report problem sounds familiar, just try it.
+
+Jordan: Perfect. Thank you so much for being on the show.
+
+Ramona: Thanks Jordan, this was fun.
+
+---
+END OF TRANSCRIPT

@@ -1,0 +1,37 @@
+### Unified Summary
+
+**KEY POINTS:**
+
+* **Fieldnote's Monthly Recurring Revenue (MRR):** $40,000
+* **Ramona Osei's Salary:** Series B startup employee
+* **Time Spent on Fieldnote Development:** Approximately three months
+* **Fieldnote Launch Date:** September of the year Ramona was employed
+* **Fieldnote Launch Number of Upvotes:** 300
+* **Fieldnote Launch Customers:** 5
+* **Fieldnote Launch Customers' Monthly Payment:** $100
+* **MRR Growth:** From $5,000 to $40,000 in eight months
+* **Pricing Tiers:** Starter ($200/month), Growth ($500/month), Annual ($350/month)
+* **Enterprise Segment Average Price:** $2,000
+* **Target Customers:** Growth and revenue operations people at B2B SaaS companies with 15-200 employees
+* **Challenges:** Meeting high demands for support and customization for enterprise customers
+* **Recommendations:** Ramona recommends charging more than perceived value, focusing on solving useful problems, and avoiding custom features for enterprise customers
+
+**ACTION ITEMS:**
+
+* Ramona Osei built a script to pull data from four sources and dump it into a formatted report.
+* Ramona Osei showed her script to a friend and paid for it.
+* Ramona Osei spent about three months building a more polished version of the script.
+* Ramona Osei launched Fieldnote on Product Hunt.
+* Ramona should consider quitting earlier due to being conservative.
+* Ramona should invest more in marketing.
+* Ramona will continue to say no to custom features for enterprise customers and build them only when multiple customers request the same thing.
+* Ramona will continue to focus on solving the Monday morning report problem and recommend Fieldnote to customers seeking a reliable, boring product.
+
+**DECISIONS MADE:**
+
+* Ramona Osei decided to make Fieldnote a product.
+* Ramona Osei decided to launch Fieldnote on Product Hunt.
+* Ramona Osei decided to add Slack integration to the product.
+* Ramona Osei decided to start doing annual billing for the product.
+* Ramona Osei decided to focus on the Enterprise segment and prioritize meeting the demands of enterprise customers while also trying to cater to smaller customers.
+* Ramona Osei decided to charge more than the perceived value of Fieldnote and recommend the product to customers.

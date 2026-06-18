@@ -1,0 +1,59 @@
+## KEY POINTS
+
+**Export Pipeline (Daniel / Tom)**
+- Core export pipeline work is complete.
+- A queue backup issue occurs at 50+ concurrent exports due to transcoding rate limits.
+- Proposed fix: shard the queue by user ID instead of using a single global queue — estimated 1–2 days of work.
+- Infrastructure already exists; requires a config change and migration.
+- Tom needs Daniel's sign-off on a schema change PR.
+
+**Onboarding Flow Redesign (Priya)**
+- New mocks completed; shared with team on Monday.
+- Four-step setup collapsed into two steps: (1) account creation + permissions, (2) first recording.
+- Internal test with 5 users showed 0% drop-off vs. ~40% drop-off at the permissions screen in the current flow.
+- Key design insight: permission prompt now appears in context after the user initiates a recording, rather than upfront without context.
+- Estimated ~1 week of frontend work; Jamie (engineering) to be assigned.
+
+**Growth / Marketing (Marcus)**
+- Reddit campaign generated ~1,200 new signups, outperforming a prior LinkedIn push.
+- Privacy-focused messaging ("no cloud, no credits") outperforms feature-focused messaging ~2x.
+- Planned next step: comparison post (local AI vs. cloud AI for video summarization) targeting AI subreddits.
+- Benchmark to compare Apple Intelligence, Claude, and GPT-4, using Opus as judge.
+- Marcus already has access to the developer account for API calls.
+
+**Meridian Enterprise Pilot (Tom)**
+- Meridian submitted a 47-question security questionnaire.
+- ~35 questions answered (data residency, encryption at rest, SOC 2); ~12 questions require legal review (indemnification, liability for AI-generated content).
+- Meridian's target pilot launch: July 1, 2026 — described as tight but achievable with prompt legal turnaround.
+- Meridian also inquired about Windows support; confirmed on roadmap but not in current release.
+
+**Icon Decision**
+- Unresolved for three weeks; to be settled via async Slack vote.
+
+---
+
+## ACTION ITEMS
+
+| Owner | Task | Deadline |
+|-------|------|----------|
+| Tom | Fix export queue sharding (shard by user ID) | Friday, June 12 EOD |
+| Tom | Send Daniel the schema change PR for review | Today (June 10) |
+| Tom | Send Meridian's 12 legal questions to Rachel (legal) | This afternoon |
+| Daniel | Review and sign off on Tom's schema PR | Today (June 10) |
+| Daniel | Assign Jamie to onboarding frontend implementation | — |
+| Marcus | Provide final copy for two new onboarding screens to Priya | Tomorrow (June 11) EOD |
+| Marcus | Set up AI benchmark (Apple Intelligence vs. Claude vs. GPT-4, judged by Opus) and prepare Reddit comparison post | — |
+| Priya | Hand off onboarding flow to engineering | Thursday, June 12 |
+| Sarah | Loop in Rachel (legal) on Meridian security questionnaire; flag July 1 deadline as urgent | Today (June 10) |
+| Sarah | Post three icon options in Slack for async vote | Today (June 10) |
+| All | Vote on icon in Slack | By Thursday, June 12 EOD |
+
+---
+
+## DECISIONS MADE
+
+- Export queue will be sharded by user ID to resolve the concurrency/rate-limit issue.
+- New two-step onboarding flow (collapsing from four steps) approved for engineering handoff; Jamie assigned to frontend work.
+- Growth strategy will double down on privacy-first ("no cloud, no credits") messaging based on Reddit campaign performance data.
+- Icon decision will be resolved by majority vote in Slack by end of Thursday — no further debate.
+- Meridian July 1 pilot deadline accepted as the target; legal review flagged as the critical path item.

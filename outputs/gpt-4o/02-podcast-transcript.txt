@@ -1,0 +1,19 @@
+KEY POINTS:
+- Ramona Osei founded Fieldnote to automate the tedious process of compiling weekly data reports for her executive team, initially solving a personal pain point.
+- Fieldnote started as a simple script pulling data into a report format, which was then shared with a friend, prompting its development into a commercial product.
+- Fieldnote launched on Product Hunt, garnering 300 upvotes and earning its first five paying customers, generating $500 MRR.
+- The product started with basic features, connecting to four data sources (Postgres, Google Analytics, Stripe, and HubSpot) to generate a weekly PDF report.
+- Ramona worked on Fieldnote part-time until it reached $5k MRR, at which point she left her job to focus on the business full-time.
+- Growth from $5k to $40k MRR was driven primarily by word-of-mouth and referrals, supplemented by strategic product integrations and pricing adjustments.
+- Adding Slack integration significantly improved product usage and organic growth spurred by team collaboration and conversation around the reports.
+- Implementing an annual billing option offered a 20% discount and led to a significant portion of customers opting for annual payments, improving cash flow and reducing churn.
+- Fieldnote's customer base consists primarily of growth and revenue operations teams in B2B SaaS companies with 15 to 200 employees.
+- Challenges include managing the demands of enterprise customers without deviating from the core product offer suitable for smaller clients.
+
+ACTION ITEMS:
+- Ramona continues weekly customer calls for high-value insights.
+- Ensure Fieldnote remains focused on core features by resisting custom requests that do not align with multiple enterprise needs.
+
+DECISIONS MADE:
+- Maintain a firm policy of saying no to custom feature requests unless multiple enterprise clients demand it, to prevent deviation from the product’s core purpose and simplicity.
+- Charge more for solving significant problems effectively, as demonstrated by her initial pricing misstep.

@@ -1,0 +1,37 @@
+**KEY POINTS:**
+
+- **Financial Performance:**
+  - Q2 revenue: $1.2 million ARR, a 54% increase from $780k in Q1.
+  - Net Revenue Retention (NRR) is 118%, indicative of expanding customer accounts.
+  - Gross margin improved to 71% from 68% the previous quarter.
+  - Current burn rate is $340k per month with a 14-month runway.
+  - Customer breakdown: 47 paying customers (29 Starter, 14 Growth, 4 Enterprise).
+  - Enterprise accounts significantly contribute to ARR, especially a key account at $200k ARR with a 2-year renewal.
+
+- **Product Developments:**
+  - Launch of an API in Q2 has led to increased usage and higher switching costs, positioning Fieldnote as a 'data operating system'.
+  - The API has driven additional infrastructure integration for 12 customers.
+
+- **Strategic Positioning:**
+  - Growth pillars highlighted: NRR signifying product-market fit, API expansion as a moat, and enterprise potential as a growth driver.
+  - Competitive landscape: Fieldnote differentiated from Looker and Tableau as being more self-serve and suitable for non-data team users.
+
+- **Future Projections and Fundraising:**
+  - To break even, the company requires $5 million ARR, projected to achieve this in about 24 months.
+  - Raising $8 million to extend runway to 32 months and facilitate hiring six additional staff members.
+  - Q3 projection is $1.85 million ARR, relying on existing pipeline and expansion.
+  - Targeting a $40 million pre-money valuation, with Sequoia as the lead investor.
+
+- **Partnerships and Integrations:**
+  - Exploring partnerships with CRM, project management, and payroll tools to provide native integrations and gain distribution channels.
+
+**ACTION ITEMS:**
+
+- Final run-through of the investor update deck scheduled for tomorrow at 2 pm.
+- Lena to continue partnership discussions, particularly with the CRM partner.
+
+**DECISIONS MADE:**
+
+- Lead investor for Series A identified as Sequoia, co-investing with FirstRound.
+- Agreed not to disclose specific unsigned partnerships unless directly asked during the call.
+- The company will emphasize NRR, API development, and competitive differentiation in discussions.

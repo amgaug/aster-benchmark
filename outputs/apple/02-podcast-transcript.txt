@@ -1,0 +1,18 @@
+**KEY POINTS:**
+
+*   **Fieldnote's Creation:** Ramona Osei founded Fieldnote to simplify the process of generating B2B analytics reports. Initially a personal tool, it gained traction when she shared it with a friend who expressed interest in purchasing it.
+*   **Product Launch and Growth:** Osei launched Fieldnote on Product Hunt in September 2021. Despite a basic product at launch, it quickly gained popularity due to its ease of use and strong word-of-mouth referrals.
+*   **Key Features and Pricing:** Fieldnote offers three pricing tiers: Starter ($200/month), Growth ($500/month), and Enterprise ($2000+/month). The product is designed for B2B SaaS companies, primarily growth and revenue operations teams.
+*   **Challenges and Strategies:** Osei faces challenges in the enterprise segment due to high demand for customization, which can strain resources. She advises founders to focus on solving real problems, charge appropriately, and prioritize customer communication.
+
+**ACTION ITEMS:**
+
+*   None.
+
+**DECISIONS MADE:**
+
+*   Ramona Osei decided to quit her job after Fieldnote reached $5,000 in monthly recurring revenue.
+*   She decided to offer annual billing with a 20% discount to encourage customers to commit upfront.
+*   Osei decided to prioritize solving real problems and focus on customer satisfaction.
+
+**Fieldnote is available for free trial at getfieldnote.com.**

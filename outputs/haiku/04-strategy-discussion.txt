@@ -1,0 +1,70 @@
+# SUMMARY: STRATEGY DISCUSSION TRANSCRIPT — Investor Update Prep
+
+## KEY POINTS
+
+**Financial Performance (Q2)**
+- Revenue: $1.2M ARR, up 54% QoQ from $780k in Q1
+- Net Revenue Retention: 118% (existing customers expanding faster than churn)
+- Gross Margin: 71%, up from 68% last quarter
+- Monthly Burn: $340k; Current Runway: 14 months
+- Customer Count: 47 paying customers (up from 31 in Q1)
+
+**Customer Composition**
+- Starter tier (29 customers): $500/month
+- Growth tier (14 customers): $1,500/month
+- Enterprise tier (4 customers): ~$8,200/month average
+- Enterprise customers represent ~$400k of $1.2M ARR; largest account is $200k ARR with 2-year renewal signed
+
+**Product & Positioning**
+- API launched mid-May; 12 customers already using for internal integrations
+- Positioning shift: from "weekly report" to "data operating system"
+- API customers show zero churn since launch and require longer onboots but higher switching costs
+- Competitive differentiation: Looker/Tableau require data teams; Fieldnote is self-serve for business users
+
+**Growth Metrics & Projections**
+- LTV to CAC ratio: 14x (CAC $4,200 blended; LTV over $60k at current NRR)
+- Q3 projection: $1.85M ARR (54% QoQ growth)
+- Pipeline: $820k qualified; historical win rate 35%; expansion typically 15-20% of starting ARR per quarter
+- Expansion revenue expected to contribute materially to Q3 growth
+
+**Path to Profitability**
+- Need ~$5M ARR to break even (at flat headcount assumption)
+- Conservative timeline: 24 months to breakeven at moderated growth rates
+
+**Funding & Use of Capital**
+- Raising $8M ($5M from Sequoia as lead, $3M from FirstRound co-investment)
+- Target valuation: $40M pre-money (33x ARR)
+- Funding extends runway to 32 months
+- Planned hiring: 6 people (2 engineers, 2 salespeople, 1 customer success, 1 Head of Partnerships)
+
+**Partnerships Strategy**
+- In conversations with three tools (CRM, project management, payroll provider) for native integrations
+- CRM partnership at 60% probability of signing by end of quarter
+- Goal: zero-configuration experience for end customers; distribution through partner app marketplaces
+
+**Investor Call Strategy**
+- Lead with NRR as primary growth narrative
+- Emphasize three pillars: NRR demonstrating product-market fit; API as moat expansion driving margin improvement; enterprise motion showing upmarket potential
+- Position burn ratio improvement as companies scale; highlight strong unit economics
+- Address enterprise concentration as natural growth phase phenomenon; mitigate with healthy customer renewals and NRR strength
+- Avoid mentioning specific partnerships unless directly asked; reference partnerships strategy only
+
+---
+
+## ACTION ITEMS
+
+- Update investor deck to reflect all discussed narratives and metrics (owner: Nadia, Chris, Lena)
+- Ensure NRR, LTV/CAC ratio, and Q3 $1.85M ARR projection are prominently featured
+- Add verbatim competitive differentiation statement ("Looker and Tableau require a data team...") to deck
+- Finalize burn/burn ratio explanation and unit economics narrative for call
+- Conduct final deck run-through tomorrow at 2pm before Sequoia investor call (owner: Nadia, Chris, Lena)
+
+---
+
+## DECISIONS MADE
+
+- Lead with NRR (118%) as the primary growth story on investor call
+- Position three core growth pillars: NRR/product-market fit, API/moat expansion, enterprise motion/upmarket potential
+- Target $40M pre-money valuation (33x ARR)
+- Do not mention specific partnership deals on the call unless directly asked; discuss partnerships strategy only
+- Allocate $8M funding across 6 new hires: 2 engineers, 2 salespeople, 1 customer success, 1 Head of Partnerships

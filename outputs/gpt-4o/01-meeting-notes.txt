@@ -1,0 +1,18 @@
+KEY POINTS:
+- Daniel and Tom have identified and are working on fixing an issue with the new export pipeline where queues back up with more than 50 concurrent exports. The solution involves sharding the queue by user ID, expected to be completed by Friday.
+- Priya completed new onboarding flow designs that reduce the setup from four steps to two, significantly improving user completion rates. Engineering is needed to implement the new design, requiring about a week of work.
+- Marcus reported that a Reddit growth campaign gained traction, with privacy-focused posts performing better than feature-led ones. He plans to run a comparative benchmark post highlighting local AI versus cloud AI for video summarization.
+- The enterprise pilot with Meridian requires a fast turnaround on a security questionnaire, with 12 legal-related questions needing attention from legal, and the pilot is targeted to start by July 1st.
+- A decision is pending on a design icon choice, to be resolved through an async Slack vote.
+
+ACTION ITEMS:
+- Tom to complete the export queue sharding by end of day Friday with necessary schema sign-off from Daniel.
+- Priya to hand off the new onboarding flow to Daniel's engineering team by Thursday and needs copy from Marcus by tomorrow.
+- Marcus to provide the final copy for the onboarding screens by tomorrow and to run the AI benchmark and prepare the Reddit comparison post.
+- Sarah to loop in Rachel from legal regarding the Meridian security questionnaire today and flag the July 1st pilot as urgent.
+- Daniel to review Tom's schema PR today and assign Jamie to the onboarding frontend work.
+- Sarah to post icon options in Slack today for an async vote, with votes due by end of Thursday.
+
+DECISIONS MADE:
+- The new onboarding flow design will be implemented to improve user completion rates.
+- An async Slack vote will be held to decide on the design icon.

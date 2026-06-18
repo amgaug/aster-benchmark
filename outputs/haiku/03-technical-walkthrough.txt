@@ -1,0 +1,63 @@
+# Summary: Cloudflare Worker with R2 Storage and D1 Database Setup
+
+## KEY POINTS
+
+**Prerequisites & Setup**
+- Requires Cloudflare account (free tier acceptable), Wrangler CLI (`npm install -g wrangler`), and Node 18+
+- Authentication: Run `wrangler login` to authorize Wrangler with your Cloudflare account
+- Project initialization: `wrangler init my-upload-service` with Hello World template; TypeScript recommended
+
+**R2 Storage Configuration**
+- Create R2 bucket via Cloudflare dashboard; note the bucket name
+- Add R2 binding to wrangler.toml with binding name (e.g., FILES_BUCKET) and bucket_name
+- R2 has 5GB object size limit for regular puts; multipart upload needed for larger files
+- Free tier: 10GB storage and 10 million Class A operations per month
+
+**D1 Database Configuration**
+- Create database: `wrangler d1 create upload-service-db`
+- Copy database ID and add D1 binding to wrangler.toml
+- Create schema.sql file with uploads table containing: id, filename, content_type, size_bytes, created_at, user_id fields
+- Apply schema locally and remotely using `wrangler d1 execute` commands
+- Free tier: 5 million reads and 100,000 writes per day
+
+**Worker Implementation**
+- Three endpoints implemented:
+  - POST /upload: Receives file, generates UUID, stores in R2, saves metadata to D1
+  - GET /file/:id: Returns file metadata from D1
+  - GET /download/:id: Downloads file from R2
+- Accepts headers: x-filename, content-type, x-user-id
+- Upload handler generates ID via `crypto.randomUUID()` and stores file with content-type metadata
+- Download handler uses `writeHttpMetadata()` and includes etag header
+
+**Testing & Deployment**
+- Local testing: `wrangler dev` starts server on port 8787; test with curl commands
+- Production deployment: `wrangler deploy` pushes to Cloudflare edge (URL format: my-upload-service.your-subdomain.workers.dev)
+- Workers free tier: 100,000 requests per day
+
+**Production Considerations**
+- Add authentication/API key validation
+- Implement CORS headers for browser access
+- Add comprehensive error handling for R2 and D1 failures
+- Implement rate limiting (per-user if needed)
+- If using custom domain, add `workers_dev = true` to wrangler.toml to preserve workers.dev URL
+
+**Known Issues**
+- Custom domain configuration disables workers.dev URL by default unless `workers_dev = true` is explicitly set
+
+## ACTION ITEMS
+
+- Install Wrangler: `npm install -g wrangler`
+- Run `wrangler login` to authenticate
+- Create Worker project with `wrangler init my-upload-service`
+- Create R2 bucket in Cloudflare dashboard
+- Create D1 database: `wrangler d1 create upload-service-db`
+- Create schema.sql with uploads table
+- Execute schema: `wrangler d1 execute upload-service-db --local --file schema.sql` and `wrangler d1 execute upload-service-db --file schema.sql`
+- Update wrangler.toml with R2 and D1 bindings
+- Replace src/index.ts with provided Worker code
+- Test locally with `wrangler dev` and curl commands
+- Deploy with `wrangler deploy` when ready
+
+## DECISIONS MADE
+
+None explicitly stated. The walkthrough presents a recommended architecture and implementation approach but does not document any decisions reached during the session.

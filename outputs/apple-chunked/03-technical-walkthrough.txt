@@ -1,0 +1,46 @@
+**Combined Summary:**
+
+**KEY POINTS:**
+
+* **Cloudflare Account:** Free tier is fine to start.
+* **Wrangler:** Cloudflare CLI, can be installed with npm install -g wrangler.
+* **Node:** Node 18 or later.
+* **Worker Template:** "Hello World"
+* **TypeScript:** Yes, if desired.
+* **Git:** No, since we might already be in a repo.
+* **Deployment:** No, yet.
+* **R2 Bucket Name:** upload-service-files
+* **D1 Database Name:** upload-service-db
+* **D1 Database ID:** Replace "your-database-id-here" with the one you just got.
+* **Port:** 8787
+* **R2 Storage:** Free for the first 10GB of storage and 10 million Class A operations per month
+* **D1 Storage:** Free for the first 5 million reads and 100,000 writes per day
+* **Workers Storage:** Free for the first 100,000 requests per day
+* **Cloudflare Workers Discord:** Helpful for troubleshooting
+
+**ACTION ITEMS:**
+
+* Install Wrangler with npm install -g wrangler.
+* Authenticate Wrangler with your Cloudflare account by running wrangler login.
+* Create a Worker with wrangler init my-upload-service and select the "Hello World" worker template.
+* Set up R2 by creating a new bucket named upload-service-files.
+* Set up D1 by running wrangler d1 create upload-service-db and copying the database ID.
+* Add the R2 and D1 bindings to wrangler. toml.
+* Create a schema.sql file in the project root.
+* Implement multipart uploads for handling larger files if necessary.
+* Ensure proper error handling and validation for request headers and URLs.
+* Test the endpoints thoroughly to ensure they handle all scenarios correctly.
+* Add an API key check or integrate with an existing auth system.
+* Implement CORS headers if the server is accessed from a browser.
+* Improve error handling to catch and manage R2 and D1 errors properly.
+* Consider implementing per-user rate limits in addition to Cloudflare's built-in rate limiting.
+* If using a custom domain, ensure that it does not disable the workers.dev URL by default.
+* Run the `wrangler deploy` command to deploy the Worker to Cloudflare's edge and obtain the URL.
+* Run the `wrangler dev` command to start the local server and perform tests locally.
+
+**DECISIONS MADE:**
+
+* Use TypeScript for the Worker.
+* Not deploy the Worker yet.
+* Deploy the Worker to Cloudflare's edge and obtain the URL.
+* Run the `wrangler dev` command to start the local server and perform tests locally.

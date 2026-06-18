@@ -1,0 +1,96 @@
+STRATEGY DISCUSSION TRANSCRIPT — Investor Update Prep
+Participants: Nadia (CEO), Chris (CFO), Lena (VP Product)
+Context: Preparing for Series A investor update call, reviewing Q2 numbers and narrative
+
+---
+
+Nadia: Okay let's run through the deck. I want to pressure test the narrative before we're on the call with Sequoia. Chris, let's start with the numbers.
+
+Chris: Alright. So Q2 revenue came in at $1.2 million ARR, which is up from $780k at the end of Q1. That's 54% quarter-over-quarter growth. Net revenue retention is 118%, which is actually the number I'm most proud of because it means existing customers are expanding faster than we're churning.
+
+Nadia: Let's make sure we lead with NRR on the call. That's the number that tells the story.
+
+Chris: Agreed. Gross margin is 71%, up from 68% last quarter as we've gotten more efficient on infrastructure. Burn is $340k a month, runway is 14 months at current burn. Customer count is 47 paying customers, up from 31 in Q1.
+
+Nadia: What's the breakdown between tiers?
+
+Chris: We have 29 customers on the Starter tier at $500 a month, 14 on Growth at $1,500, and 4 on Enterprise which is averaging $8,200 a month. The Enterprise accounts are carrying a lot of the ARR — those 4 customers represent about $400k of the $1.2 million.
+
+Lena: That Enterprise concentration is something they'll probe on.
+
+Nadia: For sure. What's our response?
+
+Chris: I think the honest answer is that it's a natural part of the growth phase, and the fact that NRR is 118% means those customers are healthy and expanding. We're not at risk of one customer leaving and it destroying the business. The biggest Enterprise account is about $200k ARR and they just signed a 2-year renewal.
+
+Nadia: Good. Lena, product update?
+
+Lena: So the big thing in Q2 was the API launch. We shipped that in mid-May and it's already driving usage we didn't anticipate. We have 12 customers who are using the API to build internal integrations. That's really exciting because it means Fieldnote is becoming infrastructure for these companies, not just a reporting tool. The switching cost goes way up.
+
+Nadia: How are we positioning that in the deck?
+
+Lena: I want to frame it as the shift from "weekly report" to "data operating system." The API is what makes that shift real. Once you're integrated into a company's internal tools, you're not a SaaS product anymore, you're part of their tech stack.
+
+Chris: That's a good frame. The challenge is it's a bigger sale. The API customers take longer to onboard and they need more hand-holding.
+
+Lena: True, but they also churn at almost zero. We haven't had a single API customer churn since launch.
+
+Nadia: Okay so the growth pillars I want to hit on the call are: NRR of 118% demonstrating product-market fit in the core ICP, API as the moat expansion story and what drives us from 71% to 80%+ gross margin over time, and the enterprise motion as proof of upmarket potential. Does that feel right?
+
+Chris: I'd add the competitive landscape because I think they're going to ask about Looker and Tableau. We need a crisp answer on why we're not competing with those.
+
+Nadia: Right. Lena, what's the one-sentence answer?
+
+Lena: Looker and Tableau require a data team to set up and maintain. Fieldnote is self-serve for the business user. They're two different buyers with two different problems. If you have a data team, you use Looker. If you don't, you use Fieldnote.
+
+Nadia: Perfect. Let's make sure that's in the deck verbatim.
+
+Chris: One more thing — they're definitely going to ask about our path to profitability. At current burn of $340k and ARR of $1.2 million we're at roughly 3.5x ARR to annualized burn. To get to breakeven we need about $5 million ARR assuming we hold headcount roughly flat.
+
+Nadia: What does that timeline look like?
+
+Chris: At 54% QoQ growth, back-of-envelope gets us to $5 million ARR in about 18 months. But we expect growth to moderate as we scale, so call it 24 months to breakeven in a more conservative scenario.
+
+Nadia: And we have 14 months of runway.
+
+Chris: Right, which is why we're raising. The $8 million we're raising extends runway to 32 months and lets us hire 6 people — two in engineering, two in sales, one in customer success, and we've been talking about bringing on a Head of Partnerships.
+
+Nadia: The partnerships angle. Tell me more about that, Lena. You had some ideas.
+
+Lena: Yeah so we've been in conversations with three tools that our customers use — specifically a CRM, a project management tool, and a payroll provider. The idea is native integrations where their data shows up automatically in Fieldnote without any setup. For the end customer it's a zero-configuration experience. And for us it's a distribution channel because we'd be listed in their app marketplaces.
+
+Nadia: Are any of those close to signed?
+
+Lena: The CRM one is close. We've done two calls with their partnerships team and I'm optimistic. I'd give it 60% by end of quarter.
+
+Nadia: Okay let's not mention that on the call unless they ask. I don't want to over-index on something that isn't signed.
+
+Chris: Agreed. Mention the partnerships strategy, not the specific partner.
+
+Nadia: One thing I want to prep for is the burn question. $340k a month feels high for $1.2 million ARR. How do we address that?
+
+Chris: Headcount is the driver. We have 14 people, 8 of them in engineering. The R&D investment is what produced the API, which is what produced the moat story. As we scale revenue the burn ratio improves significantly. And our sales efficiency is actually quite good — CAC is $4,200 blended, LTV at current NRR is over $60k. That's a 14x LTV to CAC ratio.
+
+Nadia: That's a strong number. Let's make sure that's prominent.
+
+Chris: One more — I want to flag that our Q3 projection is $1.85 million ARR. If we hit that, it's another 54% quarter. Two consecutive quarters of 50%+ growth is a strong story heading into a Series A.
+
+Nadia: What gives you confidence in that number?
+
+Chris: Pipeline. We have $820k in qualified pipeline right now. If we close at our historical 35% win rate that's $287k of new ARR. Plus existing customer expansion, we typically see 15-20% of the starting ARR in the quarter from expansions. The math works unless something breaks in the close process.
+
+Nadia: Okay. Last thing — the ask. $8 million at what valuation?
+
+Chris: We're targeting a $40 million pre-money. That's roughly 33x ARR, which is on the higher end but defensible given the NRR and growth rate. I've seen comparable companies in this stage go at 25-40x ARR.
+
+Nadia: And our lead?
+
+Chris: Sequoia is the lead, we're co-investing with FirstRound. Combined $8M, Sequoia taking $5M of it.
+
+Nadia: Alright. I think we're in good shape. Let's make sure the deck reflects everything we talked about and do a final run-through tomorrow at 2pm before the call.
+
+Chris: Works for me.
+
+Lena: Same.
+
+---
+END OF TRANSCRIPT

@@ -1,0 +1,90 @@
+MEETING TRANSCRIPT — Product Sync
+Date: June 10, 2026
+Attendees: Sarah (PM), Daniel (Eng Lead), Priya (Design), Marcus (Growth), Tom (Backend)
+
+---
+
+Sarah: Okay let's get started. We've got a lot to cover. First thing — Daniel, can you give us the status on the new export pipeline?
+
+Daniel: Yeah so we finished the core work last week. The issue we ran into is that the queue is backing up when you have more than like 50 concurrent exports. We're hitting some rate limits on the transcoding side. Tom and I were talking about this yesterday — we think the fix is to shard the queue by user ID rather than having a single global queue. That way no one user can starve everyone else.
+
+Tom: Right, and we already have the infrastructure for it, it's just a config change plus some migration work. I'd say it's a day of work, maybe two if we hit something unexpected.
+
+Sarah: Okay so what's the timeline on that?
+
+Tom: I can have it done by end of day Friday.
+
+Sarah: Great. Is there anything blocking you?
+
+Tom: I need sign-off from Daniel on the schema change. It's minor but I want a second set of eyes.
+
+Daniel: I'll look at it today. Send me the PR.
+
+Sarah: Perfect. Okay moving on — Priya, the design refresh. Where are we?
+
+Priya: So I finished the new onboarding flow mocks. I sent them to the team on Monday. The big change is we're collapsing the four-step setup into two steps. Step one is account creation plus permissions, step two is the first recording. We tested it with five users internally and all five got through it without any help, which is a big improvement over the current flow where we were seeing like 40% drop-off at the permissions screen.
+
+Marcus: That's huge. That permissions screen is the number one thing I hear about in support tickets.
+
+Priya: Yeah so the key insight is that we were explaining the permissions before people had any context for why they needed them. Now we show the recording interface first, they click record, and then the permission prompt appears naturally in context. It makes way more sense.
+
+Sarah: Love it. What do we need to ship this?
+
+Priya: I need Daniel's team to implement the new flow. I'm estimating about a week of frontend work. And I need final copy from Marcus for the two new screens.
+
+Marcus: I can have copy to you by tomorrow EOD.
+
+Priya: Perfect. Then we can hand off to engineering Thursday.
+
+Daniel: A week is doable. I'll put Jamie on it.
+
+Sarah: Okay. Marcus — growth update?
+
+Marcus: So the Reddit campaign we ran last week got decent traction. We hit about 1,200 new signups from it, which is better than the LinkedIn push we did in April. The thing that's converting best is the "no cloud, no credits" angle. The posts that lead with privacy are outperforming the ones that lead with features by about 2x.
+
+Sarah: That's really useful signal.
+
+Marcus: Yeah, and I've been thinking we should double down on that. I want to run a comparison post — local AI versus cloud AI for video summarization. Show people that you get 90% of the quality for zero cost. I think that could go pretty viral in some of the AI subreddits.
+
+Daniel: Do we have the data to back that up?
+
+Marcus: Not yet, that's kind of the ask. I want to run a real benchmark. Apple Intelligence versus Claude versus GPT-4. Use Opus as the judge.
+
+Sarah: I like it. What do you need?
+
+Marcus: Honestly just some test inputs and the API access. I can set up the rest.
+
+Sarah: Let's make it happen. Daniel, can you make sure Marcus has API access?
+
+Daniel: Already done, he's in the developer account.
+
+Sarah: Great. Okay, last thing — the enterprise pilot. Tom, can you give us the update on Meridian?
+
+Tom: Yeah so Meridian came back with their security questionnaire. It's 47 questions. I've answered the easy ones — data residency, encryption at rest, SOC 2 stuff. There are about 12 questions I need legal to look at. Mostly around indemnification and liability for AI-generated content.
+
+Sarah: I'll loop in Rachel from legal today. Can you send her the specific questions?
+
+Tom: I'll send it this afternoon.
+
+Sarah: Okay. Timeline on Meridian?
+
+Tom: They want a pilot running by July 1st. That's tight but doable if legal turns around quickly.
+
+Sarah: Okay I'll flag it as urgent to Rachel. Anything else on Meridian?
+
+Tom: They also asked about Windows support. I told them it's on the roadmap but not in the current release. They seemed okay with that but I wouldn't be surprised if it comes up again.
+
+Sarah: Noted. Okay I think that's everything. Let me recap the actions. Tom is fixing the export queue sharding by Friday, needs Daniel's sign-off on the schema PR today. Priya is handing off the new onboarding flow to engineering Thursday, needs copy from Marcus by tomorrow. Marcus is running the AI benchmark and setting up the Reddit comparison post. Sarah is looping in Rachel from legal on the Meridian security questionnaire today, flagging July 1st pilot deadline as urgent. Daniel is reviewing Tom's schema PR today and assigning Jamie to the onboarding frontend work.
+
+Does anyone have anything else?
+
+Priya: One small thing — can we get a decision on the icon? We've been going back and forth for three weeks.
+
+Sarah: Ha. Okay let's do an async vote in Slack. I'll post the three options today, we vote by end of Thursday, majority wins. No more debate.
+
+Everyone: [laughs, agreement]
+
+Sarah: Alright, thanks everyone. Good meeting.
+
+---
+END OF TRANSCRIPT

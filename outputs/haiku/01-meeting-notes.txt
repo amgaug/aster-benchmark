@@ -1,0 +1,42 @@
+# MEETING SUMMARY
+
+## KEY POINTS
+
+**Export Pipeline & Queue Sharding:**
+- Core work on new export pipeline completed last week
+- Current issue: queue backs up at 50+ concurrent exports due to transcoding rate limits
+- Solution: shard queue by user ID instead of global queue to prevent single users from starving others
+- Infrastructure already exists; requires config change and migration work (1-2 days estimated)
+
+**Onboarding Flow Redesign:**
+- New design reduces four-step setup to two steps: account creation + permissions, then first recording
+- Internal testing with five users showed 100% completion rate vs. 60% on current flow (40% drop-off at permissions screen)
+- Key improvement: permissions prompt appears in context after users see recording interface, rather than before they understand why permissions are needed
+- Estimated one week of frontend development work
+
+**Growth & Marketing Signal:**
+- Reddit campaign generated 1,200 new signups (outperforming April LinkedIn push)
+- Privacy/local AI messaging ("no cloud, no credits") outperforms feature-focused messaging by 2x
+- Planned benchmark comparing local AI versus cloud AI (Apple Intelligence, Claude, GPT-4) to support viral Reddit post in AI communities
+
+**Meridian Enterprise Pilot:**
+- Customer returned 47-question security questionnaire
+- 12 questions require legal review, primarily around indemnification and liability for AI-generated content
+- Customer requested Windows support (currently on roadmap but not in current release)
+- Pilot deadline: July 1st, 2026
+- Tight timeline but feasible pending legal turnaround
+
+## ACTION ITEMS
+
+- **Tom**: Fix export queue sharding by end of Friday; send schema change PR to Daniel for review today; send specific security questionnaire questions to Rachel (legal) this afternoon
+- **Daniel**: Review Tom's schema PR today; assign Jamie to onboarding flow frontend implementation
+- **Priya**: Hand off onboarding flow to engineering Thursday
+- **Marcus**: Provide final copy for two new onboarding screens by tomorrow EOD; set up AI benchmark (Apple Intelligence vs. Claude vs. GPT-4 with Opus as judge); create Reddit comparison post on local vs. cloud AI
+- **Sarah**: Loop in Rachel (legal) on Meridian security questionnaire today and flag July 1st pilot deadline as urgent; post three icon options to Slack for async vote today; collect votes by end of Thursday
+
+## DECISIONS MADE
+
+- Export queue will be sharded by user ID (schema change approach approved in principle, pending Daniel's review)
+- Onboarding flow will collapse from four steps to two steps and proceed to engineering implementation
+- Growth team will pursue AI benchmark comparison and Reddit campaign focused on local AI privacy angle
+- Icon decision will be made via majority vote in Slack by end of Thursday (no further debate permitted)

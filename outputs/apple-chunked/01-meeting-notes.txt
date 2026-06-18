@@ -1,0 +1,48 @@
+**KEY POINTS:**
+
+*   New export pipeline finished last week.
+*   Queue backs up when there are more than 50 concurrent exports.
+*   Rate limits on the transcoding side.
+*   Tom and Daniel discussed sharding the queue by user ID.
+*   Infrastructure already exists for sharding, just a config change and migration work.
+*   Daniel needs sign-off from Priya on a schema change.
+*   New onboarding flow mocks were sent to the team on Monday.
+*   Four-step setup collapsed into two steps.
+*   Internal testing with five users: 100% completion.
+*   Current flow had a 40% drop-off at the permissions screen.
+*   Permission prompt appears naturally in context after the recording interface is clicked.
+*   The Reddit campaign led to 1,200 new signups.
+*   Posts that emphasize privacy convert better than those that emphasize features by about 2x.
+*   A comparison post between local AI and cloud AI for video summarization is proposed, showing that you can get 90% of the quality for zero cost.
+*   Apple Intelligence, Claude, and GPT-4 are proposed to be used as the benchmark, with Opus as the judge.
+*   The enterprise pilot with Meridian is in progress.
+*   Meridian has sent a security questionnaire with 47 questions.
+*   Tom has answered the easy questions and needs legal to review the remaining 12 questions.
+*   The pilot with Meridian is expected to run by July 1st.
+*   Windows support is on the roadmap but not in the current release.
+*   Tom is fixing the export queue sharding by Friday.
+*   Daniel needs to sign-off on the schema PR today.
+*   Priya is handing off the new onboarding flow to engineering Thursday and needs copy from Marcus by tomorrow.
+*   Marcus is running the AI benchmark and setting up the Reddit comparison post.
+*   Sarah is looping in Rachel from legal on the Meridian security questionnaire today and flagging July 1st pilot deadline as urgent.
+*   Daniel is reviewing Tom's schema PR today and assigning Jamie to the onboarding frontend work.
+*   Priya wants a decision on the icon after three weeks of debate.
+
+**ACTION ITEMS:**
+
+*   Daniel needs to look at the schema change and send a PR to Sarah.
+*   Daniel's team needs to implement the new onboarding flow.
+*   Tom and Daniel need to complete the config change and migration work for sharding the queue.
+*   Tom: Fix export queue sharding by Friday.
+*   Daniel: Sign-off on the schema PR today.
+*   Priya: Hand over the new onboarding flow to engineering Thursday and get copy from Marcus by tomorrow.
+*   Marcus: Run the AI benchmark and set up the Reddit comparison post.
+*   Sarah: Loop in Rachel from legal on the Meridian security questionnaire today and flag the July 1st pilot deadline as urgent.
+*   Daniel: Review Tom's schema PR today and assign Jamie to the onboarding frontend work.
+*   Priya: Get a decision on the icon from the team.
+
+**DECISIONS MADE:**
+
+*   Sharding the queue by user ID is the fix for the queue backup issue.
+*   The new onboarding flow will be implemented.
+*   Sarah will post the three icon options in Slack and vote by the end of Thursday.

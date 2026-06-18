@@ -1,0 +1,60 @@
+# Summary: Setting up a Cloudflare Worker with R2 Storage and D1 Database
+
+## KEY POINTS
+
+**Prerequisites**
+- Cloudflare account (free tier is sufficient)
+- Wrangler CLI installed via `npm install -g wrangler`
+- Node 18 or later (speaker used Node 20.11)
+
+**Initial Setup**
+- Authenticate with `wrangler login` (opens browser authorization flow)
+- Create the Worker with `wrangler init my-upload-service`, selecting the "Hello World" template, TypeScript (used here), no Git, no immediate deploy
+- Main files: `src/index.ts` (code) and `wrangler.toml` (config for bindings)
+
+**R2 Storage Setup**
+- Create a bucket in the Cloudflare dashboard (example: `upload-service-files`)
+- Add an R2 binding in `wrangler.toml` (`binding = "FILES_BUCKET"`); the binding name is how the bucket is referenced in code
+- R2 has a 5GB object size limit for regular puts; larger files require multipart upload
+
+**D1 Database Setup**
+- Create database with `wrangler d1 create upload-service-db`, which returns a database ID
+- Add a D1 binding in `wrangler.toml` (`binding = "DB"`) including the database ID
+- Define schema in `schema.sql` with an `uploads` table (id, filename, content_type, size_bytes, created_at, user_id)
+- Apply schema locally with `--local --file schema.sql` and remotely without `--local`
+
+**Worker Code (three endpoints)**
+- `POST /upload` — reads raw body, generates UUID, stores file in R2 (with content type metadata), saves metadata to D1, returns JSON
+- `GET /file/:id` — queries D1 for metadata, returns 404 if not found
+- `GET /download/:id` — fetches object from R2, writes HTTP metadata and etag headers, streams the body
+
+**Testing & Deployment**
+- Test locally with `wrangler dev` (runs on port 8787) using `curl` commands for upload, metadata fetch, and download
+- Deploy to production with `wrangler deploy`; URL format: `my-upload-service.your-subdomain.workers.dev`
+
+**Production Considerations (not yet implemented)**
+- Authentication (API key or auth system integration) — currently open to anyone
+- CORS headers for browser access
+- Proper error handling for R2 and D1 errors
+- Rate limiting (Cloudflare has built-in; may want per-user limits)
+
+**Notable Gotcha**
+- Adding a custom domain (via `routes` or `custom_domain`) disables the `workers.dev` URL by default; add `workers_dev = true` to keep both
+
+**Cost at Scale (free tier limits)**
+- R2: first 10GB storage + 10M Class A operations/month
+- D1: first 5M reads + 100,000 writes/day
+- Workers: first 100,000 requests/day
+- Effectively free for most indie projects
+
+**Resources**
+- Cloudflare Workers Discord and improved documentation recommended for help
+
+## ACTION ITEMS
+None. (Tutorial-style walkthrough; recommended additions before production — auth, CORS, error handling, rate limiting — are suggestions rather than assigned tasks.)
+
+## DECISIONS MADE
+- Use TypeScript for type safety in the Worker
+- Use descriptive binding names (`FILES_BUCKET`, `DB`)
+- Store files in R2 and metadata in D1 as a standard pattern for lightweight backends
+- Accept the 5GB regular-put limit as sufficient for most use cases (multipart only if needed)

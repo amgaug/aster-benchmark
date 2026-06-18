@@ -1,0 +1,37 @@
+# SUMMARY: Indie Hackers Weekly Episode 214 — Ramona Osei, Fieldnote
+
+## KEY POINTS
+
+- **Problem Origin**: Ramona spent six hours every Friday pulling data from four sources and manually creating reports for executives at her previous startup, which inspired the idea for Fieldnote.
+
+- **Initial Build**: Created a basic script to automate her own reporting need while still employed. Showed it to a friend facing the same problem; the friend offered to pay for it.
+
+- **Product Launch**: Built a polished version over three months (nights and weekends) and launched on Product Hunt ~2.5 years ago with 300 upvotes. Gained five paying customers at $100/month each ($500 MRR on day one).
+
+- **MVP Features**: Initial product connected to four data sources (Postgres, Google Analytics, Stripe, HubSpot), generated weekly PDF reports, and emailed them automatically. No dashboard or interactivity. Intentionally opinionated design reduced configuration complexity and support burden.
+
+- **Early Scaling**: Reached $5,000 MRR in ~8 months, at which point Ramona quit her job.
+
+- **Growth to $40k MRR**: 
+  - **Year one**: Almost entirely word-of-mouth/referral growth with minimal marketing spend
+  - **First acceleration**: Added Slack integration, which placed reports in teams' existing communication flow, enabling discussions and discovery by non-users
+  - **Second acceleration**: Introduced annual billing option (20% discount); 30% of new customers chose annual, improving cash flow and reducing churn
+
+- **Current Pricing**: Three tiers — Starter ($200/month, 5 data sources, 3 users), Growth ($500/month, unlimited sources, 10 users, Slack integration), Enterprise (custom, ~$2,000+). Most revenue from Growth tier.
+
+- **Customer Profile**: B2B SaaS companies with 15–200 employees; primarily growth and revenue ops teams. Customers typically non-technical (spreadsheet proficiency, some SQL), time-poor, wanting reliable automation.
+
+- **Current Challenge**: Enterprise customers drive revenue but demand heavy customization and support, potentially pulling product direction away from core smaller-customer needs. Ramona's approach is to say "no" to one-off requests unless multiple customers ask for the same feature.
+
+- **Founder Advice**: (1) Price higher than instinct suggests; (2) conduct weekly customer calls regardless of scale; (3) focus on solving boring problems reliably rather than chasing interesting technical challenges.
+
+## ACTION ITEMS
+
+None.
+
+## DECISIONS MADE
+
+- Ramona decided to quit her job once Fieldnote reached $5,000 MRR (~8 months post-launch).
+- Decision to add Slack integration significantly changed product usage and accelerated growth.
+- Decision to introduce annual billing option, which improved cash flow and churn metrics.
+- Decision to adopt a "say no" approach to custom enterprise feature requests unless multiple customers request the same feature.

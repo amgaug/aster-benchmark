@@ -1,0 +1,159 @@
+TECHNICAL WALKTHROUGH — Setting up a Cloudflare Worker with R2 Storage and D1 Database
+Speaker: Dev walkthrough recording, approx 22 minutes
+
+---
+
+Okay so today I'm going to walk through setting up a Cloudflare Worker that handles file uploads, stores metadata in a D1 database, and serves files from R2 storage. This is a pretty common pattern for building lightweight backends and I find it comes up a lot in projects.
+
+First, let's make sure you have everything you need. You'll need a Cloudflare account — free tier is fine to start. You'll need Wrangler installed, which is the Cloudflare CLI. You can install it with npm install -g wrangler. And you'll need Node 18 or later.
+
+Let me check my version real quick. Okay so I'm on Node 20.11, that's fine.
+
+First step is to authenticate Wrangler with your Cloudflare account. Run wrangler login and it'll open a browser window asking you to authorize. Go through that flow, come back, you should see a success message.
+
+Now let's create the Worker. Run wrangler init my-upload-service and select the "Hello World" worker template. Say yes to TypeScript if you want type safety, I'll be using TypeScript today. Say no to Git since we might already be in a repo. And say no to deploying yet.
+
+Okay so now we have our scaffolding. Open the project in your editor. The main file you'll be working with is src/index.ts. There's also a wrangler.toml which is the config file — this is where you'll wire up your R2 bucket and D1 database.
+
+Let's set up R2 first. Go to your Cloudflare dashboard, click on R2, create a new bucket. I'll call mine upload-service-files. Accept the defaults. Take note of the bucket name.
+
+Back in your terminal, in the Worker project directory, open wrangler.toml and add a binding:
+
+[[r2_buckets]]
+binding = "FILES_BUCKET"
+bucket_name = "upload-service-files"
+
+The binding name is how you'll reference the bucket in your Worker code. I like to use descriptive names.
+
+Now let's set up D1. In your terminal run: wrangler d1 create upload-service-db
+
+It'll give you some output including a database ID. Copy that. Then add to wrangler.toml:
+
+[[d1_databases]]
+binding = "DB"
+database_name = "upload-service-db"
+database_id = "your-database-id-here"
+
+Replace the database ID with the one you just got.
+
+Now let's create the database schema. Create a file called schema.sql in your project root. We need a simple uploads table:
+
+CREATE TABLE IF NOT EXISTS uploads (
+  id TEXT PRIMARY KEY,
+  filename TEXT NOT NULL,
+  content_type TEXT NOT NULL,
+  size_bytes INTEGER NOT NULL,
+  created_at TEXT NOT NULL,
+  user_id TEXT
+);
+
+Apply this schema to your local D1 database for development: wrangler d1 execute upload-service-db --local --file schema.sql
+
+And then apply it to the remote database: wrangler d1 execute upload-service-db --file schema.sql
+
+Okay, now for the Worker code itself. I'm going to implement three endpoints. POST /upload to receive a file and store it. GET /file/:id to retrieve file metadata. GET /download/:id to download the actual file.
+
+Let me write the handler. Replace everything in src/index.ts with this:
+
+export interface Env {
+  FILES_BUCKET: R2Bucket;
+  DB: D1Database;
+}
+
+export default {
+  async fetch(request: Request, env: Env): Promise<Response> {
+    const url = new URL(request.url);
+
+    if (request.method === 'POST' && url.pathname === '/upload') {
+      return handleUpload(request, env);
+    }
+
+    if (request.method === 'GET' && url.pathname.startsWith('/file/')) {
+      const id = url.pathname.split('/')[2];
+      return handleGetMetadata(id, env);
+    }
+
+    if (request.method === 'GET' && url.pathname.startsWith('/download/')) {
+      const id = url.pathname.split('/')[2];
+      return handleDownload(id, env);
+    }
+
+    return new Response('Not found', { status: 404 });
+  }
+};
+
+Now the upload handler. This takes the raw body, generates an ID, stores the file in R2, and saves the metadata to D1:
+
+async function handleUpload(request: Request, env: Env): Promise<Response> {
+  const contentType = request.headers.get('content-type') || 'application/octet-stream';
+  const filename = request.headers.get('x-filename') || 'untitled';
+  const userId = request.headers.get('x-user-id') || null;
+
+  const body = await request.arrayBuffer();
+  const id = crypto.randomUUID();
+  const createdAt = new Date().toISOString();
+
+  // Store in R2
+  await env.FILES_BUCKET.put(id, body, {
+    httpMetadata: { contentType }
+  });
+
+  // Store metadata in D1
+  await env.DB.prepare(
+    'INSERT INTO uploads (id, filename, content_type, size_bytes, created_at, user_id) VALUES (?, ?, ?, ?, ?, ?)'
+  ).bind(id, filename, contentType, body.byteLength, createdAt, userId).run();
+
+  return Response.json({ id, filename, size: body.byteLength, created_at: createdAt });
+}
+
+One thing to watch out for here — R2 has a 5GB object size limit for regular puts. If you need to handle files larger than that you'd use multipart upload, but for most use cases a 5GB limit is fine.
+
+The metadata handler is simple — just a D1 query:
+
+async function handleGetMetadata(id: string, env: Env): Promise<Response> {
+  const result = await env.DB.prepare('SELECT * FROM uploads WHERE id = ?').bind(id).first();
+  if (!result) return new Response('Not found', { status: 404 });
+  return Response.json(result);
+}
+
+And the download handler fetches from R2:
+
+async function handleDownload(id: string, env: Env): Promise<Response> {
+  const object = await env.FILES_BUCKET.get(id);
+  if (!object) return new Response('Not found', { status: 404 });
+
+  const headers = new Headers();
+  object.writeHttpMetadata(headers);
+  headers.set('etag', object.httpEtag);
+
+  return new Response(object.body, { headers });
+}
+
+Now let's test locally. Run wrangler dev. This starts a local server on port 8787. Open a new terminal and let's do a test upload:
+
+curl -X POST http://localhost:8787/upload \
+  -H "x-filename: test.txt" \
+  -H "content-type: text/plain" \
+  -H "x-user-id: user123" \
+  --data-binary "Hello, this is a test file"
+
+You should get back a JSON response with an ID. Copy that ID. Now let's fetch the metadata:
+
+curl http://localhost:8787/file/YOUR-ID-HERE
+
+And download:
+
+curl http://localhost:8787/download/YOUR-ID-HERE
+
+If those all work, you're in good shape. To deploy to production just run wrangler deploy. It'll bundle your Worker and push it to Cloudflare's edge. The URL format will be something like my-upload-service.your-subdomain.workers.dev.
+
+A few things I'd add before this is production-ready. Authentication — right now anyone can upload and download, you'll want to add an API key check or integrate with your auth system. CORS headers if you're hitting this from a browser. Error handling — I've kept it minimal here, in production you want to catch and handle R2 and D1 errors properly. And rate limiting — Cloudflare has rate limiting built in but you might want per-user limits as well.
+
+One gotcha I ran into when I first set this up: if you add a custom domain to your Worker in wrangler.toml using the routes or custom_domain option, it disables your workers.dev URL by default. If you want both, add workers_dev = true to your wrangler.toml. Took me an embarrassingly long time to figure that out.
+
+Total cost at scale — R2 is free for the first 10GB of storage and 10 million Class A operations per month. D1 is free for the first 5 million reads and 100,000 writes per day. Workers is free for the first 100,000 requests per day. For most indie projects this is effectively free indefinitely.
+
+Okay I think that covers the basics. If you run into issues the Cloudflare Workers Discord is actually pretty helpful, and the documentation has gotten a lot better over the last year. Good luck.
+
+---
+END OF TRANSCRIPT

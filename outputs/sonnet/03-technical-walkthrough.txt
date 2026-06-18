@@ -1,0 +1,43 @@
+## KEY POINTS
+
+- **Goal:** Build a Cloudflare Worker that handles file uploads, stores metadata in a D1 database, and serves files from R2 storage.
+- **Prerequisites:** Cloudflare account (free tier sufficient), Wrangler CLI (`npm install -g wrangler`), Node.js 18 or later.
+- **Authentication:** Run `wrangler login` to authorize the CLI with Cloudflare.
+- **Project scaffolding:** Use `wrangler init my-upload-service` with the "Hello World" template; TypeScript is recommended.
+- **R2 setup:** Create a bucket (`upload-service-files`) in the Cloudflare dashboard; add a `[[r2_buckets]]` binding in `wrangler.toml` referencing the bucket by name.
+- **D1 setup:** Create a database with `wrangler d1 create upload-service-db`; add a `[[d1_databases]]` binding in `wrangler.toml` with the returned database ID.
+- **Database schema:** A single `uploads` table with columns: `id` (PK), `filename`, `content_type`, `size_bytes`, `created_at`, `user_id`. Applied locally with `--local` flag and remotely without it using `wrangler d1 execute`.
+- **Three API endpoints implemented:**
+  - `POST /upload` — reads file body, generates UUID, stores file in R2 with content type metadata, inserts record into D1; filename, content type, and user ID passed via request headers.
+  - `GET /file/:id` — queries D1 and returns file metadata as JSON.
+  - `GET /download/:id` — fetches object from R2 and streams it back with correct HTTP metadata and ETag headers.
+- **R2 object size limit:** 5 GB per regular `put()`; multipart upload required for larger files.
+- **Local testing:** `wrangler dev` runs a local server on port 8787; all three endpoints can be tested with `curl`.
+- **Deployment:** `wrangler deploy` bundles and pushes to Cloudflare's edge; URL format is `<worker-name>.<subdomain>.workers.dev`.
+- **Known gotcha:** Adding a custom domain or route in `wrangler.toml` disables the `workers.dev` URL by default; add `workers_dev = true` to keep both active.
+- **Production gaps noted by speaker:** No authentication, no CORS headers, minimal error handling, no per-user rate limiting.
+- **Free tier limits:**
+  - R2: 10 GB storage, 10M Class A operations/month free.
+  - D1: 5M reads and 100K writes/day free.
+  - Workers: 100K requests/day free.
+- **Resources:** Cloudflare Workers Discord and official documentation recommended for troubleshooting.
+
+---
+
+## ACTION ITEMS
+
+- Add API key or auth system integration to protect upload and download endpoints.
+- Add CORS headers for browser-based access.
+- Implement proper error handling for R2 and D1 failures.
+- Add per-user rate limiting beyond Cloudflare's built-in options.
+- Add `workers_dev = true` to `wrangler.toml` if a custom domain is configured and the `workers.dev` URL also needs to remain active.
+- Investigate multipart upload for files exceeding the 5 GB R2 single-put limit if required.
+
+---
+
+## DECISIONS MADE
+
+- TypeScript chosen over JavaScript for the Worker implementation.
+- Files are identified by UUID (`crypto.randomUUID()`) used as both the R2 object key and the D1 primary key.
+- File metadata (filename, content type, user ID) is passed via custom request headers (`x-filename`, `content-type`, `x-user-id`) rather than multipart form data.
+- Schema applied to both local (development) and remote (production) D1 databases separately.

@@ -1,0 +1,40 @@
+**KEY POINTS:**
+
+*   Q2 revenue was $1.2 million ARR, up 54% from $780k at the end of Q1.
+*   Net revenue retention is 118%, meaning existing customers are expanding faster than we're churning.
+*   Gross margin is 71%, up from 68% last quarter as we've gotten more efficient on infrastructure.
+*   Burn is $340k a month, with a runway of 14 months at current burn.
+*   Customer count is 47 paying customers, up from 31 in Q1.
+*   Breakdown of customers by tier: 29 on Starter tier at $500 a month, 14 on Growth at $1,500, and 4 on Enterprise averaging $8,200 a month.
+*   The Enterprise accounts are carrying a lot of the ARR, with 4 customers representing about $400k of the $1.2 million.
+*   The biggest Enterprise account is about $200k ARR and they just signed a 2-year renewal.
+*   In Q2, the API launch was a big thing. We shipped it in mid-May, and it's already driving usage we didn't anticipate. We have 12 customers who are using the API to build internal integrations.
+*   Fieldnote is currently on a $340,000 annual burn rate.
+*   Fieldnote has a $1.2 million annual recurring revenue (ARR).
+*   Fieldnote is projected to reach breakeven in 24 months at a 54% QoQ growth rate.
+*   Fieldnote has 14 months of runway.
+*   Fieldnote plans to raise $8 million.
+*   Fieldnote plans to hire 6 people: 2 in engineering, 2 in sales, 1 in customer success, and 1 in Head of Partnerships.
+*   Fieldnote will expand its API offerings as a moat and demonstrate upmarket potential through its enterprise motion.
+*   Fieldnote will highlight that its self-serve business user experience is a key differentiator from competitors like Looker and Tableau, which require a data team.
+*   Fieldnote will provide a timeline of approximately 24 months to breakeven, assuming a 54% QoQ growth rate.
+*   Chris and Lena agreed to a final run-through of the deck at 2 PM the next day before the call.
+*   Chris and Lena are responsible for reviewing and finalizing the deck.
+*   The CRM integration with the customer is close to being signed. Chris estimates a 60% chance of signing by the end of the quarter.
+*   The company plans to ask for $8 million at a valuation of $40 million, with Sequoia as the lead investor and FirstRound co-investing.
+
+**ACTION ITEMS:**
+
+*   Lead with NRR on the call.
+*   Frame the API launch as the shift from "weekly report" to "data operating system" in the deck.
+*   Fieldnote will raise $8 million.
+*   Fieldnote will hire 6 people: 2 in engineering, 2 in sales, 1 in customer success, and 1 in Head of Partnerships.
+*   Fieldnote will extend its runway to 32 months by raising $8 million.
+*   Chris wants to mention the partnerships strategy, not the specific partner.
+
+**DECISIONS MADE:**
+
+*   The CEO, Nadia, and the CFO, Chris, agreed that the NRR is the most important number to highlight and that the Enterprise concentration is a natural part of the growth phase.
+*   The VP Product, Lena, decided to frame the API launch as the shift from "weekly report" to "data operating system" in the deck.
+*   The CRM integration with the customer is close to being signed. Chris estimates a 60% chance of signing by the end of the quarter.
+*   The company plans to ask for $8 million at a valuation of $40 million, with Sequoia as the lead investor and FirstRound co-investing.
